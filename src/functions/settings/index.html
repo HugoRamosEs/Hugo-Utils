@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración Hugo-Utils</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="icon" type="image/x-icon" href="../../../img/icons/fav-icon.png">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Configuración Hugo-Utils</h1>
+        
+        <div class="settings">
+            <div class="settings-section">
+                <div class="setting-item">
+                    <label for="kasaSubnet">Subred</label>
+                    <input type="text" id="kasaSubnet" placeholder="Ej: 192.168.0">
+                </div>
+                <div class="setting-item">
+                    <label for="kasaAireMac">MAC de Aire Acondicionado</label>
+                    <input type="text" id="kasaAireMac" placeholder="Ej: B0:95:75:86:88:45">
+                </div>
+                <div class="setting-item">
+                    <label for="lolPath">Ruta de League of Legends</label>
+                    <div class="input-with-button">
+                        <input type="text" id="lolPath" placeholder="Ruta de League of Legends...">
+                        <button onclick="selectFile('lolPath')">Examinar</button>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label for="porofessorPath">Ruta de Porofessor</label>
+                    <div class="input-with-button">
+                        <input type="text" id="porofessorPath" placeholder="Ruta de Porofessor...">
+                        <button onclick="selectFile('porofessorPath')">Examinar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button id="save" onclick="saveSettings()">Guardar</button>
+            <button id="reset" onclick="resetSettings()">Restaurar</button>
+        </div>
+
+        <div id="notification" class="notification" style="display: none;"></div>
+    </div>
+    <script src="./settings.js"></script>
+    <script src="./renderer.js"></script>
+</body>
+
+</html>
