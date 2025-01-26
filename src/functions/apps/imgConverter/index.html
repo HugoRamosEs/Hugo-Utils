@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertidor de Imagenes</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="icon" type="image/x-icon" href="../../../img/icons/fav-icon.png">
+    <script src="./renderer.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Convertidor de Imagenes</h1>
+        <form id="converter">
+            <div class="file-input-container">
+                <input type="file" id="fileInput" accept="image/*">
+                <label for="fileInput" class="file-input-label">Seleccionar imagen</label>
+            </div>
+            <div class="options">
+                <input type="number" id="outputWidth" placeholder="Ancho">
+                <input type="number" id="outputHeight" placeholder="Alto">
+                <div class="select-container">
+                    <select id="outputFormat">
+                        <option value="png">PNG</option>
+                        <option value="jpeg">JPEG</option>
+                        <option value="webp">WEBP</option>
+                        <option value="ico">ICO</option>
+                    </select>
+                </div>
+            </div>
+            <hr>
+            <button type="submit">Convertir</button>
+        </form>
+        <span id="status-message"></span>
+    </div>
+</body>
+
+</html>

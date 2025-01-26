@@ -9,6 +9,7 @@ const { readFileSync } = require('fs');
 const { shutdownTimer, customShutdownTimer } = require('./functions/shutdownTimer/shutdownTimer');
 const { runCleanupTasks, restartExplorer, defragmentDisks } = require('./functions/maintenance/maintenance');
 const { launchRandomizer } = require('./functions/apps/randomizer/randomizer');
+const { launchImageConverter } = require('./functions/apps/imgConverter/imgConverter');
 const { noIdle } = require('./functions/noIdle');
 const { turnOnOff } = require('./functions/kasa');
 const { launchLeagueAndPorofessor } = require('./functions/leagueOfLegends');
@@ -48,6 +49,7 @@ const createMenuTemplate = () => [
         label: 'Aplicaciones',
         submenu: [
             { label: 'Selector Aleatorio', click: () => launchRandomizer() },
+            { label: 'Convertidor de Imagenes', click: () => launchImageConverter() },
         ],
     },
     {

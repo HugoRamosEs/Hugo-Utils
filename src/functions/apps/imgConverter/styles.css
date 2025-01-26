@@ -1,0 +1,243 @@
+:root {
+    --win11-dark-background: #202020;
+    --win11-dark-surface: #2C2C2C;
+    --win11-accent: #60CDFF;
+    --win11-text: #FFFFFF;
+    --win11-text-secondary: #CCCCCC;
+    --win11-border: #404040;
+    --win11-hover: #404040;
+    --win11-active: #303030;
+    --win11-error-bg: #3b1f1f;
+    --win11-error-text: #ff99a4;
+    --win11-success-bg: #1f3b1f;
+    --win11-success-text: #73cf76;
+    --win11-info-bg: #1f2938;
+    --win11-info-text: #60cdff;
+}
+
+body {
+    background-color: var(--win11-dark-background);
+    color: var(--win11-text);
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    user-select: none;
+}
+
+.container {
+    padding: 12px 24px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.file-input-container {
+    width: 100%;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.file-input-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    width: 100%;
+    background-color: var(--win11-dark-surface);
+    border: 1px solid var(--win11-border);
+    border-radius: 4px;
+    color: var(--win11-text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.file-input-label:hover {
+    background-color: var(--win11-hover);
+    border-color: var(--win11-accent);
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+input[type="number"] {
+    width: 100px;
+    padding: 8px 12px;
+    background-color: var(--win11-dark-background);
+    border: 1px solid var(--win11-border);
+    border-radius: 4px;
+    color: var(--win11-text);
+    font-size: 14px;
+}
+
+.select-container {
+    position: relative;
+    width: 120px;
+}
+
+select {
+    width: 100%;
+    padding: 8px 32px 8px 12px;
+    background: var(--win11-dark-background);
+    border: 1px solid var(--win11-border);
+    border-radius: 4px;
+    color: var(--win11-text);
+    font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.select-container::after {
+    content: "▼";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--win11-text);
+    pointer-events: none;
+}
+
+.output {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    width: 100%;
+}
+
+#outputName {
+    width: 100%;
+    padding: 8px 12px;
+    background-color: var(--win11-dark-background);
+    border: 1px solid var(--win11-border);
+    border-radius: 4px;
+    color: var(--win11-text);
+    font-size: 14px;
+}
+
+button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button[type="submit"] {
+    background-color: var(--win11-accent);
+    color: #000000;
+}
+
+#select-directory {
+    width: 100%;
+    background-color: var(--win11-dark-surface);
+    color: var(--win11-text);
+    border: 1px solid var(--win11-border);
+}
+
+input:hover,
+select:hover,
+button:hover {
+    border-color: var(--win11-accent);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--win11-accent);
+}
+
+button[type="submit"]:hover {
+    background-color: color-mix(in srgb, var(--win11-accent) 90%, white);
+}
+
+button[type="submit"]:active {
+    background-color: color-mix(in srgb, var(--win11-accent) 80%, white);
+    transform: scale(0.98);
+}
+
+#select-directory:hover {
+    background-color: var(--win11-hover);
+}
+
+#status-message {
+    display: block;
+    margin-top: 16px;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.status-error {
+    background: var(--win11-error-bg);
+    color: var(--win11-error-text);
+}
+
+.status-success {
+    background: var(--win11-success-bg);
+    color: var(--win11-success-text);
+}
+
+.status-info {
+    background: var(--win11-info-bg);
+    color: var(--win11-info-text);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--win11-border);
+    margin: 16px 0;
+}
+
+::placeholder {
+    color: var(--win11-text-secondary);
+    opacity: 0.7;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--win11-dark-background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--win11-border);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--win11-hover);
+}
+
+* {
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
