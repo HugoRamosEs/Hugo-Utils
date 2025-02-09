@@ -49,7 +49,7 @@ const createMenuTemplate = () => [
         label: 'Aplicaciones',
         submenu: [
             { label: 'Selector Aleatorio', click: () => launchRandomizer() },
-            { label: 'Convertidor de Imagenes', click: () => launchImageConverter() },
+            { label: 'Conversor de Imagenes', click: () => launchImageConverter() },
         ],
     },
     {

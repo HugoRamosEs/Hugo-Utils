@@ -22,6 +22,13 @@ document.addEventListener('DOMContentLoaded', () => {
         clearInterval(timerInterval);
     }
 
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            updateStatus(`Imagen cargada: ${file.name}`, 'success');
+        }
+    });
+
     async function convertImage(file, format, width, height) {
         return new Promise((resolve, reject) => {
             const img = new Image();
@@ -63,9 +70,12 @@ document.addEventListener('DOMContentLoaded', () => {
             
             stopTimer();
             
+            const originalFileName = file.name;
+            const newFileName = originalFileName.substring(0, originalFileName.lastIndexOf('.')) || originalFileName;
+            
             const link = document.createElement('a');
             link.href = URL.createObjectURL(convertedBlob);
-            link.download = `converted-image.${format}`;
+            link.download = `${newFileName}.${format}`;
             link.click();
             URL.revokeObjectURL(link.href);
             
