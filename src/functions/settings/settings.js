@@ -20,6 +20,15 @@ ipcMain.handle('select-file', async () => {
 });
 
 /**
+ * Handles settings window close request
+ */
+ipcMain.on('close-settings-window', () => {
+    if (settingsWindow) {
+        settingsWindow.close();
+    }
+});
+
+/**
  * Handles settings load request
  * @returns {Promise<Object>} Current settings
  */
@@ -83,14 +92,18 @@ ipcMain.handle('save-settings', async (event, settings) => {
 /**
  * Handles settings reset request
  */
-// En tu settings.js, modifica la función reset-settings así:
 ipcMain.handle('reset-settings', async () => {
     try {
         const defaultSettings = {
-            KASA_SUBNET: "",
             KASA_AIRE_MAC: "",
             LOL_PATH: "",
             POROFESSOR_PATH: "",
+            MENU_SHUTDOWN_TIMER: "true",
+            MENU_APPLICATIONS: "true",
+            MENU_SYSTEM: "true",
+            MENU_NO_IDLE: "true",
+            MENU_LOL_POROFESSOR: "true",
+            MENU_AIRE_ACONDICIONADO: "true"
         };
 
         const envPath = path.join(__dirname, '../../../settings.env');
@@ -120,7 +133,7 @@ function launchSettings() {
 
     settingsWindow = new BrowserWindow({
         width: 700,
-        height: 550,
+        height: 775,
         resizable: false,
         icon: path.join(__dirname, '../../img/icons/icon.png'),
         webPreferences: {
@@ -131,6 +144,12 @@ function launchSettings() {
 
     settingsWindow.loadFile(path.join(__dirname, './index.html'));
     settingsWindow.setMenu(null);
+
+    // Handle window close event to check for unsaved changes
+    settingsWindow.on('close', (event) => {
+        // The renderer will handle the close confirmation
+        // This just cleans up the reference
+    });
 
     settingsWindow.on('closed', () => {
         settingsWindow = null;

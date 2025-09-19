@@ -33,7 +33,7 @@ function noIdle(screenIndex = 0) {
         ? 'Se ha activado el movimiento del ratón en la pantalla principal.'
         : 'Se ha activado el movimiento del ratón en la pantalla secundaria.';
     
-    NotificationManager.showNotification('Ratón activado', notificationMessage);
+    // NotificationManager.showNotification('Ratón activado', notificationMessage);
 
     let running = true;
     let direction = 1;
@@ -72,7 +72,7 @@ function noIdle(screenIndex = 0) {
         running = false;
         if (!notificationShown) {
             notificationShown = true;
-            NotificationManager.showNotification('Ratón desactivado', 'Se ha desactivado el movimiento del ratón.');
+            // NotificationManager.showNotification('Ratón desactivado', 'Se ha desactivado el movimiento del ratón.');
         }
     }
 

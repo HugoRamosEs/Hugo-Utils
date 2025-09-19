@@ -4,7 +4,7 @@ const NotificationManager = require('./internal/NotificationManager');
 const TrayManager = require('./internal/TrayManager');
 const TrayWindowManager = require('./internal/TrayWindowManager');
 
-const { app, ipcMain } = require('electron');
+const { app, ipcMain, Menu } = require('electron');
 const { readFileSync } = require('fs');
 const { shutdownTimer, customShutdownTimer } = require('./functions/shutdownTimer/shutdownTimer');
 const { runCleanupTasks, restartExplorer, defragmentDisks } = require('./functions/maintenance/maintenance');
@@ -27,64 +27,123 @@ dotenv.config({ path: path.join(__dirname, '../settings.env') });
  * Creates the menu template for the tray context menu
  * @returns {Array} Array of menu items
  */
-const createMenuTemplate = () => [
-    {
-        label: `Hugo-Utils - V.${packageJson.version}`,
-        enabled: false,
-    },
-    { type: 'separator' },
-    {
-        label: 'Apagar PC en...',
-        submenu: [
-            { label: '15 min', click: () => shutdownTimer(15) },
-            { label: '30 min', click: () => shutdownTimer(30) },
-            { label: '1h', click: () => shutdownTimer(60) },
-            { label: '2h', click: () => shutdownTimer(120) },
-            { label: 'Tiempo personalizado...', click: () => customShutdownTimer() },
-            { type: 'separator' },
-            { label: 'Cancelar apagado', click: () => shutdownTimer(0) },
-        ],
-    },
-    {
-        label: 'Aplicaciones',
-        submenu: [
-            { label: 'Selector Aleatorio', click: () => launchRandomizer() },
-            { label: 'Conversor de Imagenes', click: () => launchImageConverter() },
-        ],
-    },
-    {
-        label: 'Sistema',
-        submenu: [
-            { label: 'Reiniciar explorer.exe', click: () => restartExplorer() },
-            { label: 'Limpiar disco y archivos temporales', click: () => runCleanupTasks() },
-            { label: 'Desfragmentar/Optimizar discos duros', click: () => defragmentDisks() },
-        ],
-    },
-    {
-        label: 'No Idle',
-        submenu: [
-            { label: 'Activar en pantalla principal', click: () => noIdle(0) },
-            { label: 'Activar en pantalla secundaria', click: () => noIdle(1) },
-        ],
-    },
-    {
-        label: 'Lol + Porofessor',
-        click: () => launchLeagueAndPorofessor(),
-    },
-    {
-        label: 'Apagar/Encender Aire', 
-        click: () => turnOnOff(process.env.KASA_AIRE_MAC, process.env.KASA_SUBNET),
-    },
-    { type: 'separator' },
-    {
-        label: 'Ajustes',
-        click: () => launchSettings(trayWindowManager),
-    },
-    {
-        label: 'Salir',
-        click: () => app.quit(),
+const createMenuTemplate = () => {
+    const menu = [
+        {
+            label: `Hugo-Utils - V.${packageJson.version}`,
+            enabled: false,
+        },
+        { type: 'separator' }
+    ];
+
+    // Add menu items based on settings
+    if (process.env.MENU_SHUTDOWN_TIMER !== 'false') {
+        menu.push({
+            label: 'Apagar PC en...',
+            submenu: [
+                { label: '15 min', click: () => shutdownTimer(15) },
+                { label: '30 min', click: () => shutdownTimer(30) },
+                { label: '1h', click: () => shutdownTimer(60) },
+                { label: '2h', click: () => shutdownTimer(120) },
+                { label: 'Tiempo personalizado...', click: () => customShutdownTimer() },
+                { type: 'separator' },
+                { label: 'Cancelar apagado', click: () => shutdownTimer(0) },
+            ],
+        });
     }
-];
+
+    if (process.env.MENU_APPLICATIONS !== 'false') {
+        menu.push({
+            label: 'Aplicaciones',
+            submenu: [
+                { label: 'Selector Aleatorio', click: () => launchRandomizer() },
+                { label: 'Conversor de Imagenes', click: () => launchImageConverter() },
+            ],
+        });
+    }
+
+    if (process.env.MENU_SYSTEM !== 'false') {
+        menu.push({
+            label: 'Sistema',
+            submenu: [
+                { label: 'Reiniciar explorer.exe', click: () => restartExplorer() },
+                { label: 'Limpiar disco y archivos temporales', click: () => runCleanupTasks() },
+                { label: 'Desfragmentar/Optimizar discos duros', click: () => defragmentDisks() },
+            ],
+        });
+    }
+
+    if (process.env.MENU_NO_IDLE !== 'false') {
+        menu.push({
+            label: 'No Idle',
+            submenu: [
+                { label: 'Activar en pantalla principal', click: () => noIdle(0) },
+                { label: 'Activar en pantalla secundaria', click: () => noIdle(1) },
+            ],
+        });
+    }
+
+    if (process.env.MENU_LOL_POROFESSOR !== 'false') {
+        menu.push({
+            label: 'Lol + Porofessor',
+            click: () => launchLeagueAndPorofessor(),
+        });
+    }
+
+    if (process.env.MENU_AIRE_ACONDICIONADO !== 'false') {
+        menu.push({
+            label: 'Apagar/Encender Aire', 
+            click: () => turnOnOff(process.env.KASA_AIRE_MAC),
+        });
+    }
+
+    // Always show settings and exit
+    menu.push(
+        { type: 'separator' },
+        {
+            label: 'Ajustes',
+            click: () => launchSettings(trayWindowManager),
+        },
+        {
+            label: 'Salir',
+            click: () => app.quit(),
+        }
+    );
+
+    return menu;
+};
+
+/**
+ * Updates environment variables with new settings
+ * @param {Object} settings - New settings to apply
+ */
+const updateEnvironmentVariables = (settings) => {
+    Object.entries(settings).forEach(([key, value]) => {
+        process.env[key] = value;
+    });
+};
+
+/**
+ * Reloads the tray menu with current settings
+ * @param {Object} newSettings - Optional new settings to apply
+ */
+const reloadTrayMenu = (newSettings = null) => {
+    // Update environment variables if new settings provided
+    if (newSettings) {
+        updateEnvironmentVariables(newSettings);
+    } else {
+        // Reload environment variables from file
+        delete require.cache[require.resolve('dotenv')];
+        dotenv.config({ path: path.join(__dirname, '../settings.env') });
+    }
+    
+    // Recreate and set the context menu
+    if (trayManager && trayManager.tray) {
+        const newMenu = Menu.buildFromTemplate(createMenuTemplate());
+        trayManager.tray.setContextMenu(newMenu);
+        trayManager.contextMenu = newMenu;
+    }
+};
 
 /**
  * Initialize application settings and managers
@@ -120,6 +179,11 @@ const setupEventListeners = () => {
     // Handle shutdown timer requests
     ipcMain.on('set-shutdown-timer', (event, totalTime) => {
         shutdownTimer(totalTime);
+    });
+
+    // Handle menu reload requests with settings
+    ipcMain.on('reload-menu', (event, settings) => {
+        reloadTrayMenu(settings);
     });
 
     // Prevent the application from closing when all windows are closed

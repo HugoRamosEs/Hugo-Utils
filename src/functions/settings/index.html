@@ -15,10 +15,7 @@
         
         <div class="settings">
             <div class="settings-section">
-                <div class="setting-item">
-                    <label for="kasaSubnet">Subred</label>
-                    <input type="text" id="kasaSubnet" placeholder="Ej: 192.168.0">
-                </div>
+                <h2>Configuración</h2>
                 <div class="setting-item">
                     <label for="kasaAireMac">MAC de Aire Acondicionado</label>
                     <input type="text" id="kasaAireMac" placeholder="Ej: B0:95:75:86:88:45">
@@ -38,15 +35,85 @@
                     </div>
                 </div>
             </div>
+
+            <div class="settings-section">
+                <h2>Secciones del Menú</h2>
+                <p class="section-description">Selecciona las secciones que deseas mostrar en el menú del sistema:</p>
+                
+                <div class="checkbox-grid">
+                    <div class="checkbox-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="menuShutdownTimer">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Apagar PC en...</span>
+                        </label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="menuApplications">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Aplicaciones</span>
+                        </label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="menuSystem">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Sistema</span>
+                        </label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="menuNoIdle">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">No Idle</span>
+                        </label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="menuLolPorofessor">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Lol + Porofessor</span>
+                        </label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="menuAireAcondicionado">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Apagar/Encender Aire</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="button-container">
             <button id="save" onclick="saveSettings()">Guardar</button>
             <button id="reset" onclick="resetSettings()">Restaurar</button>
+            <button id="close" onclick="closeWindow()">Cerrar</button>
         </div>
 
         <div id="notification" class="notification" style="display: none;"></div>
+        
+        <!-- Confirmation dialog -->
+        <div id="confirmDialog" class="dialog-overlay" style="display: none;">
+            <div class="dialog">
+                <h3>Cambios sin guardar</h3>
+                <p>Tienes cambios sin guardar. ¿Qué deseas hacer?</p>
+                <div class="dialog-buttons">
+                    <button id="saveAndClose" onclick="saveAndClose()">Guardar y cerrar</button>
+                    <button id="discardAndClose" onclick="discardAndClose()">Descartar cambios</button>
+                    <button id="cancelClose" onclick="cancelClose()">Cancelar</button>
+                </div>
+            </div>
+        </div>
     </div>
+    
     <script src="./settings.js"></script>
     <script src="./renderer.js"></script>
 </body>
