@@ -1,0 +1,208 @@
+:root {
+    --win11-dark-background: #202020;
+    --win11-dark-surface: #2C2C2C;
+    --win11-accent: #60CDFF;
+    --win11-text: #FFFFFF;
+    --win11-text-secondary: #CCCCCC;
+    --win11-border: #404040;
+    --win11-hover: #404040;
+    --win11-active: #303030;
+    --win11-button-hover: rgba(96, 205, 255, 0.1);
+    --win11-button-active: rgba(96, 205, 255, 0.2);
+}
+
+body {
+    background-color: var(--win11-dark-background);
+    color: var(--win11-text);
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 12px 24px;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--win11-text);
+    text-align: center;
+}
+
+form {
+    background-color: var(--win11-dark-surface);
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--win11-border);
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+form > div {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    margin-left: 2px;
+    color: var(--win11-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background-color: var(--win11-dark-background);
+    border: 1px solid var(--win11-border);
+    transition: all 0.2s ease;
+    flex: 1;
+}
+
+.radio-label:hover {
+    border-color: var(--win11-accent);
+    background-color: var(--win11-button-hover);
+}
+
+.radio-label input[type="radio"] {
+    margin: 0;
+    margin-right: 12px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--win11-accent);
+    cursor: pointer;
+}
+
+.radio-text {
+    color: var(--win11-text);
+    font-size: 14px;
+}
+
+#interval_options {
+    display: block;
+}
+
+.interval-fields {
+    display: flex;
+    gap: 8px;
+}
+
+.interval-fields > div {
+    flex: 1;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--win11-border);
+    border-radius: 4px;
+    background-color: var(--win11-dark-background);
+    color: var(--win11-text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+input[type="number"]:hover {
+    border-color: var(--win11-hover);
+}
+
+input[type="number"]:focus {
+    border-color: var(--win11-accent);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.button-container {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+    justify-content: center;
+}
+
+button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 80px;
+    margin: 0 4px;
+}
+
+button[type="submit"] {
+    background-color: var(--win11-accent);
+    color: #000000;
+}
+
+button[type="submit"]:hover {
+    background-color: color-mix(in srgb, var(--win11-accent) 90%, white);
+}
+
+button[type="submit"]:active {
+    background-color: color-mix(in srgb, var(--win11-accent) 80%, white);
+    transform: scale(0.98);
+}
+
+button[type="button"] {
+    background-color: #ff7070;
+    color: #000000;
+}
+
+button[type="button"]:hover {
+    background-color: color-mix(in srgb, #ff7070 90%, white);
+}
+
+button[type="button"]:active {
+    background-color: color-mix(in srgb, #ff7070 80%, white);
+    transform: scale(0.98);
+}
+
+input::placeholder {
+    color: var(--win11-text-secondary);
+    opacity: 0.7;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--win11-dark-background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--win11-border);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--win11-hover);
+}
+
+* {
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}

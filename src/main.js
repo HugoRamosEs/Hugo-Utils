@@ -10,7 +10,7 @@ const { shutdownTimer, customShutdownTimer } = require('./functions/shutdownTime
 const { runCleanupTasks, restartExplorer, defragmentDisks } = require('./functions/maintenance/maintenance');
 const { launchRandomizer } = require('./functions/apps/randomizer/randomizer');
 const { launchImageConverter } = require('./functions/apps/imgConverter/imgConverter');
-const { noIdle } = require('./functions/noIdle');
+const { noIdle } = require('./functions/apps/noIdle/noIdle');
 const { turnOnOff } = require('./functions/kasa');
 const { launchLeagueAndPorofessor } = require('./functions/leagueOfLegends');
 const { launchSettings } = require('./functions/settings/settings');
@@ -76,10 +76,7 @@ const createMenuTemplate = () => {
     if (process.env.MENU_NO_IDLE !== 'false') {
         menu.push({
             label: 'No Idle',
-            submenu: [
-                { label: 'Activar en pantalla principal', click: () => noIdle(0) },
-                { label: 'Activar en pantalla secundaria', click: () => noIdle(1) },
-            ],
+            click: () => noIdle(),
         });
     }
 
