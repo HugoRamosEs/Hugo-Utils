@@ -110,7 +110,7 @@ async function loadSettings() {
 }
 
 /**
- * Saves the settings from the form to the main process
+ * Saves the settings from the form to the main process and closes the window
  */
 async function saveSettings() {
     const settings = getCurrentFormSettings();
@@ -121,10 +121,12 @@ async function saveSettings() {
             // Update original settings and reset change detection
             originalSettings = { ...settings };
             hasUnsavedChanges = false;
-            checkForChanges(); // Update UI
             
             // Send settings along with reload request for immediate update
             ipcRenderer.send('reload-menu', settings);
+            
+            // Close window after successful save
+            ipcRenderer.send('close-settings-window');
         }
     } catch (error) {
         console.error('Error saving settings:', error);
@@ -189,9 +191,7 @@ function hideConfirmDialog() {
  */
 async function saveAndClose() {
     await saveSettings();
-    if (!hasUnsavedChanges) {
-        ipcRenderer.send('close-settings-window');
-    }
+    // The saveSettings function now handles closing the window
     hideConfirmDialog();
 }
 

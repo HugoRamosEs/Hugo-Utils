@@ -1,6 +1,6 @@
 const path = require('path');
 const robot = require('robotjs');
-const NotificationManager = require('../../../internal/NotificationManager.js');
+const NotificationManager = require('../../internal/NotificationManager.js');
 
 const { screen, BrowserWindow, ipcMain } = require('electron');
 
@@ -12,9 +12,9 @@ let activeNoIdleInstance = null;
 function noIdle() {
     let configWindow = new BrowserWindow({
         width: 480,
-        height: 550,
+        height: 510,
         resizable: false,
-        icon: path.join(__dirname, '../../../img/icons/icon.png'),
+        icon: path.join(__dirname, '../../img/icons/icon.png'),
         webPreferences: {
             nodeIntegration: true,
             contextIsolation: false
