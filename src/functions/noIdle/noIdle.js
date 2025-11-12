@@ -1,5 +1,5 @@
 const path = require('path');
-const robot = require('robotjs');
+const robot = require('@jitsi/robotjs');
 const NotificationManager = require('../../internal/NotificationManager.js');
 
 const { screen, BrowserWindow, ipcMain } = require('electron');
