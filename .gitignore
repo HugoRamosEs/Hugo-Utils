@@ -403,3 +403,6 @@ src/functions/maintenance/*.bat
 
 # .lnk
 *.lnk
+
+# Environment settings (user-specific)
+settings.env

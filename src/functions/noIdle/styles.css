@@ -93,6 +93,37 @@ label {
     font-size: 14px;
 }
 
+select {
+    width: 100%;
+    padding: 8px 32px 8px 12px;
+    border: 1px solid var(--win11-border);
+    border-radius: 4px;
+    background-color: var(--win11-dark-background);
+    color: var(--win11-text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="%2360CDFF" d="M1.41 0L6 4.58L10.59 0L12 1.41l-6 6l-6-6z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+}
+
+select:hover {
+    border-color: var(--win11-accent);
+    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="%23FFFFFF" d="M1.41 0L6 4.58L10.59 0L12 1.41l-6 6l-6-6z"/></svg>');
+}
+
+select:focus {
+    border-color: var(--win11-accent);
+    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="%2360CDFF" d="M1.41 0L6 4.58L10.59 0L12 1.41l-6 6l-6-6z"/></svg>');
+}
+
 #interval_options {
     display: block;
 }

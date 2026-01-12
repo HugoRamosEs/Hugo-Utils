@@ -24,6 +24,23 @@ function noIdle() {
     configWindow.loadFile(path.join(__dirname, './index.html'));
     configWindow.setMenu(null);
 
+    // Handler to send available screens
+    ipcMain.on('get-available-screens', (event) => {
+        const displays = screen.getAllDisplays();
+        const primaryDisplay = screen.getPrimaryDisplay();
+        
+        const screenList = displays.map(display => ({
+            id: display.id,
+            isPrimary: display.id === primaryDisplay.id,
+            bounds: display.bounds
+        }));
+        
+        // Sort so primary is first
+        screenList.sort((a, b) => b.isPrimary - a.isPrimary);
+        
+        event.reply('available-screens', screenList);
+    });
+
     configWindow.on('closed', () => {
         configWindow = null;
     });
@@ -114,7 +131,7 @@ function startNoIdle(config) {
     }, 100);
 
     let durationTimeoutId = null;
-    let intervalTimeoutId = null;
+    let intervalTimeoutIds = [];
 
     // Handle different modes
     if (config.mode === 'timed') {
@@ -124,41 +141,33 @@ function startNoIdle(config) {
             //NotificationManager.showNotification('No Idle stopped', `Movement stopped after ${config.duration} minute(s).`);
         }, config.duration * 60 * 1000);
     } else if (config.mode === 'interval') {
-        // Interval mode: alternate between active and paused
-        let isActive = true;
-        
+        // Interval mode: alternate between active and paused indefinitely
         const scheduleNextPhase = () => {
             if (!running) return;
 
-            if (isActive) {
-                // Switch to pause phase
+            // Active phase
+            isPaused = false;
+            const activeTimeout = setTimeout(() => {
+                if (!running) return;
+                
+                // Pause phase
                 isPaused = true;
-                isActive = false;
-                intervalTimeoutId = setTimeout(() => {
-                    isPaused = false;
-                    isActive = true;
-                    // Reset mouse position
+                const pauseTimeout = setTimeout(() => {
+                    if (!running) return;
+                    
+                    // Reset mouse position and schedule next cycle
                     robot.moveMouse(initialPosition.x, initialPosition.y);
                     scheduleNextPhase();
                 }, config.pauseDuration * 60 * 1000);
-            } else {
-                // Switch to active phase
-                isPaused = false;
-                isActive = true;
-                intervalTimeoutId = setTimeout(() => {
-                    isPaused = true;
-                    isActive = false;
-                    scheduleNextPhase();
-                }, config.activeDuration * 60 * 1000);
-            }
+                
+                intervalTimeoutIds.push(pauseTimeout);
+            }, config.activeDuration * 60 * 1000);
+            
+            intervalTimeoutIds.push(activeTimeout);
         };
 
-        // Start first active phase
-        intervalTimeoutId = setTimeout(() => {
-            isPaused = true;
-            isActive = false;
-            scheduleNextPhase();
-        }, config.activeDuration * 60 * 1000);
+        // Start first cycle
+        scheduleNextPhase();
     }
 
     // Store active instance for cleanup
@@ -169,7 +178,8 @@ function startNoIdle(config) {
             clearInterval(movementIntervalId);
             clearInterval(checkIntervalId);
             if (durationTimeoutId) clearTimeout(durationTimeoutId);
-            if (intervalTimeoutId) clearTimeout(intervalTimeoutId);
+            intervalTimeoutIds.forEach(id => clearTimeout(id));
+            intervalTimeoutIds = [];
             activeNoIdleInstance = null;
         }
     };

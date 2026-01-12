@@ -11,17 +11,10 @@
     <h1>Configuración No Idle</h1>
     <form id="noIdle_config">
         <div>
-            <label>Pantalla</label>
-            <div class="radio-group">
-                <label class="radio-label">
-                    <input type="radio" name="screen" value="0" checked>
-                    <span class="radio-text">Pantalla principal</span>
-                </label>
-                <label class="radio-label">
-                    <input type="radio" name="screen" value="1">
-                    <span class="radio-text">Pantalla secundaria</span>
-                </label>
-            </div>
+            <label for="screen_select">Pantalla</label>
+            <select id="screen_select" name="screen">
+                <option value="">Cargando pantallas...</option>
+            </select>
         </div>
         
         <div>
@@ -71,6 +64,21 @@
         const modeRadios = document.querySelectorAll('input[name="mode"]');
         const timedOptions = document.getElementById('timed_options');
         const intervalOptions = document.getElementById('interval_options');
+        const screenSelect = document.getElementById('screen_select');
+
+        // Request available screens
+        ipcRenderer.send('get-available-screens');
+        
+        // Receive and populate screens
+        ipcRenderer.on('available-screens', (event, screens) => {
+            screenSelect.innerHTML = '';
+            screens.forEach((screen, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `Pantalla ${index + 1}${screen.isPrimary ? ' (Principal)' : ''}`;
+                screenSelect.appendChild(option);
+            });
+        });
 
         modeRadios.forEach(radio => {
             radio.addEventListener('change', (e) => {
@@ -83,7 +91,7 @@
         document.getElementById('noIdle_config').addEventListener('submit', (e) => {
             e.preventDefault();
             
-            const screenIndex = parseInt(document.querySelector('input[name="screen"]:checked').value);
+            const screenIndex = parseInt(screenSelect.value);
             const mode = document.querySelector('input[name="mode"]:checked').value;
             
             const config = {

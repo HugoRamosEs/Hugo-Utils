@@ -1,7 +1,7 @@
 {
   "name": "hugo-utils",
   "productName": "Hugo-Utils",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Application with different utilities",
   "main": "main.js",
   "type": "commonjs",
@@ -12,7 +12,7 @@
   "author": "Hugo Ramos Montesinos",
   "license": "ISC",
   "dependencies": {
-    "@jitsi/robotjs": "^0.6.18",
+    "@jitsi/robotjs": "^0.6.21",
     "dotenv": "^16.4.5",
     "electron": "^30.0.9",
     "electron-context-menu": "^4.0.0",

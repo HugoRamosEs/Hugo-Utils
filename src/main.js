@@ -5,7 +5,7 @@ const TrayManager = require('./internal/TrayManager');
 const TrayWindowManager = require('./internal/TrayWindowManager');
 
 const { app, ipcMain, Menu } = require('electron');
-const { readFileSync } = require('fs');
+const { readFileSync, existsSync, copyFileSync } = require('fs');
 const { shutdownTimer, customShutdownTimer } = require('./functions/shutdownTimer/shutdownTimer');
 const { runCleanupTasks, restartExplorer, defragmentDisks } = require('./functions/maintenance/maintenance');
 const { launchRandomizer } = require('./functions/apps/randomizer/randomizer');
@@ -19,6 +19,37 @@ const { launchSettings } = require('./functions/settings/settings');
 let trayManager = null;
 let trayWindowManager = null;
 const packageJson = JSON.parse(readFileSync(path.join(__dirname, '../package.json'), 'utf-8'));
+
+/**
+ * Ensures settings.env exists, creating it from example if needed
+ */
+const ensureSettingsFile = () => {
+    const settingsPath = path.join(__dirname, '../settings.env');
+    const examplePath = path.join(__dirname, '../settings.env.example');
+    
+    if (!existsSync(settingsPath)) {
+        if (existsSync(examplePath)) {
+            copyFileSync(examplePath, settingsPath);
+            console.log('settings.env created from settings.env.example');
+        } else {
+            // Fallback: create with default values if example doesn't exist
+            const defaultSettings = `KASA_AIRE_MAC=""
+LOL_PATH=""
+POROFESSOR_PATH=""
+MENU_SHUTDOWN_TIMER="true"
+MENU_APPLICATIONS="true"
+MENU_SYSTEM="true"
+MENU_NO_IDLE="true"
+MENU_LOL_POROFESSOR="true"
+MENU_AIRE_ACONDICIONADO="true"`;
+            require('fs').writeFileSync(settingsPath, defaultSettings, 'utf8');
+            console.log('settings.env created with default values');
+        }
+    }
+};
+
+// Ensure settings.env exists before loading
+ensureSettingsFile();
 
 // Load environment variables from settings.env file
 dotenv.config({ path: path.join(__dirname, '../settings.env') });
