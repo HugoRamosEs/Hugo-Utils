@@ -86,9 +86,16 @@ function startNoIdle(config) {
         return;
     }
 
+    // Calculate safe position avoiding Windows taskbar and notification area
+    const HORIZONTAL_OFFSET_PERCENTAGE = 0.10;
+    const VERTICAL_OFFSET_PERCENTAGE = 0.25;
+    
+    const horizontalOffset = Math.floor(selectedDisplay.bounds.width * HORIZONTAL_OFFSET_PERCENTAGE);
+    const verticalOffset = Math.floor(selectedDisplay.bounds.height * VERTICAL_OFFSET_PERCENTAGE);
+
     const initialPosition = {
-        x: selectedDisplay.bounds.x + selectedDisplay.bounds.width - 250,
-        y: selectedDisplay.bounds.y + selectedDisplay.bounds.height - 250
+        x: selectedDisplay.bounds.x + selectedDisplay.bounds.width - horizontalOffset,
+        y: selectedDisplay.bounds.y + selectedDisplay.bounds.height - verticalOffset
     };
 
     let running = true;
