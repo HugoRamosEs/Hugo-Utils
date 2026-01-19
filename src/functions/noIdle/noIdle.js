@@ -88,7 +88,7 @@ function startNoIdle(config) {
 
     // Calculate safe position avoiding Windows taskbar and notification area
     const HORIZONTAL_OFFSET_PERCENTAGE = 0.10;
-    const VERTICAL_OFFSET_PERCENTAGE = 0.25;
+    const VERTICAL_OFFSET_PERCENTAGE = 0.40;
     
     const horizontalOffset = Math.floor(selectedDisplay.bounds.width * HORIZONTAL_OFFSET_PERCENTAGE);
     const verticalOffset = Math.floor(selectedDisplay.bounds.height * VERTICAL_OFFSET_PERCENTAGE);
