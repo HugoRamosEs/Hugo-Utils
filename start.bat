@@ -1,2 +1,3 @@
-cd .
-npm run start
+@echo off
+cd /d "%~dp0"
+call npm run start

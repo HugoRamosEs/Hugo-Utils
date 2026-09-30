@@ -2,21 +2,40 @@ const path = require('path');
 const fs = require('fs').promises;
 const NotificationManager = require('../../internal/NotificationManager');
 
-const { BrowserWindow, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 
 let settingsWindow = null;
+let lastFileDirectory;
 
 /**
  * Handles file selection dialog
  * @returns {Promise<string>} Selected file path or empty string if cancelled
  */
 ipcMain.handle('select-file', async () => {
+    // Electron 43+ defaults to Downloads instead of remembering the last folder.
+    const directoryStatePath = path.join(app.getPath('userData'), 'file-dialog-directory.json');
+    if (!lastFileDirectory) {
+        try {
+            const savedDirectory = JSON.parse(await fs.readFile(directoryStatePath, 'utf8'));
+            if (typeof savedDirectory === 'string') lastFileDirectory = savedDirectory;
+        } catch (error) {
+            if (error.code !== 'ENOENT') console.warn('Could not restore the file dialog folder:', error.message);
+        }
+    }
     const result = await dialog.showOpenDialog({
+        defaultPath: lastFileDirectory || app.getPath('documents'),
         properties: ['openFile'],
         filters: [{ name: 'Ejecutables', extensions: ['exe'] }]
     });
-    
-    return result.canceled ? '' : result.filePaths[0];
+
+    if (result.canceled || result.filePaths.length === 0) return '';
+    lastFileDirectory = path.dirname(result.filePaths[0]);
+    try {
+        await fs.writeFile(directoryStatePath, JSON.stringify(lastFileDirectory), 'utf8');
+    } catch (error) {
+        console.warn('Could not remember the file dialog folder:', error.message);
+    }
+    return result.filePaths[0];
 });
 
 /**

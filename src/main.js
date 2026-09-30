@@ -10,7 +10,7 @@ const { shutdownTimer, customShutdownTimer } = require('./functions/shutdownTime
 const { runCleanupTasks, restartExplorer, defragmentDisks } = require('./functions/maintenance/maintenance');
 const { launchRandomizer } = require('./functions/apps/randomizer/randomizer');
 const { launchImageConverter } = require('./functions/apps/imgConverter/imgConverter');
-const { noIdle } = require('./functions/noIdle/noIdle');
+const { noIdle, stopNoIdle } = require('./functions/noIdle/noIdle');
 const { turnOnOff } = require('./functions/kasa');
 const { launchLeagueAndPorofessor } = require('./functions/leagueOfLegends');
 const { launchSettings } = require('./functions/settings/settings');
@@ -52,7 +52,7 @@ MENU_AIRE_ACONDICIONADO="true"`;
 ensureSettingsFile();
 
 // Load environment variables from settings.env file
-dotenv.config({ path: path.join(__dirname, '../settings.env') });
+dotenv.config({ path: path.join(__dirname, '../settings.env'), quiet: true });
 
 /**
  * Creates the menu template for the tray context menu
@@ -162,7 +162,7 @@ const reloadTrayMenu = (newSettings = null) => {
     } else {
         // Reload environment variables from file
         delete require.cache[require.resolve('dotenv')];
-        dotenv.config({ path: path.join(__dirname, '../settings.env') });
+        dotenv.config({ path: path.join(__dirname, '../settings.env'), quiet: true });
     }
     
     // Recreate and set the context menu
@@ -221,6 +221,7 @@ const setupEventListeners = () => {
 
     // Clean up resources before quitting
     app.on('before-quit', () => {
+        stopNoIdle();
         if (trayWindowManager) {
             trayWindowManager.destroy();
         }

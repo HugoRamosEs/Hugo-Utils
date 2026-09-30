@@ -25,17 +25,26 @@ This section provides instructions on how to set up the application for optimal 
 
 ### Prerequisites
 ---
-As a prerequisite, Node.js needs to be installed. The application is built with ```Node 20.14.0 LTS``` with ```additional tools``` for proper functioning.
+Install Node.js 24 LTS (including npm); the minimum supported version is 22.12.0. Electron 44 requires 64-bit Windows (x64 or ARM64). No VS Code, Visual Studio Build Tools, Python, Chocolatey, or optional Node.js native build tools are required.
 
-> ⚠️ **IMPORTANT** ⚠️  
-> Installing the additional tools is crucial for ensuring the proper functioning of the application.
+No Idle uses Windows PowerShell and the .NET Framework included with Windows to access the Windows cursor APIs. It retains screen selection, continuous movement, timed movement, active/pause intervals, and cancellation when the mouse is moved vertically. Display coordinates are converted to physical pixels for scaled monitors. PowerShell must be allowed to run local scripts and load .NET types.
 
 ### Installation
 ---
 First, you need to download the application. You can do this from the [Releases](https://github.com/HugoRamosEs/Hugo-Utils/releases)  section. Alternatively, you can download the source code from ```<> Code``` and then click on ```Download ZIP```. However, please note that this version may include features that are still in development and not yet available in the official release.
 
-After downloading, you need to extract the .zip file and navigate into the extracted folder. Within this folder, locate a file named ```install.bat```. Run this file as an ```administrator``` and then follow the subsequent steps provided.
+After downloading, you need to extract the .zip file and navigate into the extracted folder. Within this folder, locate a file named ```install.bat```. Run this file normally (administrator privileges are not required) and then follow the subsequent steps provided.
 
 ![install](src/img/git/install.png)
 
 Once executed without any errors, the app should now be operational.
+
+To update after a failed RobotJS installation, run install.bat again. It removes the obsolete dependencies and downloads Electron without compiling native modules. Start the app using start.bat or the generated shortcut.
+
+### Dependency maintenance
+
+`package-lock.json` records the tested dependency tree. The installer uses `npm ci --ignore-scripts`, followed by `npm run install:electron` to download the runtime explicitly. Close Hugo-Utils before reinstalling dependencies.
+
+The maintained `@vscode/sudo-prompt` package provides the existing Windows UAC prompts for maintenance operations. It is a standalone JavaScript library and does not require VS Code or native compilation. TP-Link support remains on 5.0.0, its latest published version at the time of this update.
+
+Run `npm test` for automated regression tests and `npm run test:smoke` on Windows for hidden-window Electron checks. The smoke checks simulate system commands; they do not shut down the computer, clean disks, or control real devices. Run `npm audit` to check currently reported dependency vulnerabilities. A clean audit is not a guarantee that the application has no security issues.

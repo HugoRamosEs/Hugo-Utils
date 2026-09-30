@@ -1,5 +1,5 @@
 const path = require('path');
-const robot = require('@jitsi/robotjs');
+const { spawn } = require('child_process');
 const NotificationManager = require('../../internal/NotificationManager.js');
 
 const { screen, BrowserWindow, ipcMain } = require('electron');
@@ -24,23 +24,6 @@ function noIdle() {
     configWindow.loadFile(path.join(__dirname, './index.html'));
     configWindow.setMenu(null);
 
-    // Handler to send available screens
-    ipcMain.on('get-available-screens', (event) => {
-        const displays = screen.getAllDisplays();
-        const primaryDisplay = screen.getPrimaryDisplay();
-        
-        const screenList = displays.map(display => ({
-            id: display.id,
-            isPrimary: display.id === primaryDisplay.id,
-            bounds: display.bounds
-        }));
-        
-        // Sort so primary is first
-        screenList.sort((a, b) => b.isPrimary - a.isPrimary);
-        
-        event.reply('available-screens', screenList);
-    });
-
     configWindow.on('closed', () => {
         configWindow = null;
     });
@@ -56,6 +39,15 @@ function noIdle() {
  * @param {number} [config.pauseDuration] - Pause duration in minutes (for 'interval' mode)
  */
 function startNoIdle(config) {
+    const validMinutes = value => Number.isFinite(value) && value > 0 && value <= 1440;
+    if (!config || !Number.isInteger(config.screenIndex) || config.screenIndex < 0 ||
+        !['continuous', 'timed', 'interval'].includes(config.mode) ||
+        (config.mode === 'timed' && !validMinutes(config.duration)) ||
+        (config.mode === 'interval' &&
+            (!validMinutes(config.activeDuration) || !validMinutes(config.pauseDuration)))) {
+        NotificationManager.showNotification('No Idle', 'Invalid configuration.');
+        return;
+    }
     // Stop any existing instance
     if (activeNoIdleInstance) {
         stopNoIdle();
@@ -89,7 +81,7 @@ function startNoIdle(config) {
     // Calculate safe position avoiding Windows taskbar and notification area
     const HORIZONTAL_OFFSET_PERCENTAGE = 0.10;
     const VERTICAL_OFFSET_PERCENTAGE = 0.40;
-    
+
     const horizontalOffset = Math.floor(selectedDisplay.bounds.width * HORIZONTAL_OFFSET_PERCENTAGE);
     const verticalOffset = Math.floor(selectedDisplay.bounds.height * VERTICAL_OFFSET_PERCENTAGE);
 
@@ -98,111 +90,45 @@ function startNoIdle(config) {
         y: selectedDisplay.bounds.y + selectedDisplay.bounds.height - verticalOffset
     };
 
-    let running = true;
-    let direction = 1;
-    const distance = 100;
-    const speed = 30;
-    let isPaused = false;
+    // Electron reports DIP coordinates; Windows cursor APIs use physical pixels.
+    const position = screen.dipToScreenPoint(initialPosition);
+    const workerConfig = { ...config, ...position, parentPid: process.pid };
+    const powershell = path.join(process.env.SystemRoot || 'C:\\Windows',
+        'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+    const worker = spawn(powershell, [
+        '-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+        '-File', path.join(__dirname, 'worker.ps1'),
+        '-ConfigJson', JSON.stringify(workerConfig)
+    ], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
 
-    robot.moveMouse(initialPosition.x, initialPosition.y);
-
-    // Movement interval
-    const movementIntervalId = setInterval(() => {
-        if (!running || isPaused) {
-            return;
-        }
-
-        let currentPosition = robot.getMousePos();
-
-        // Stop if user moves mouse away from initial Y position
-        if (currentPosition.y !== initialPosition.y) {
-            stopNoIdle();
-            return;
-        }
-
-        let newX = currentPosition.x + direction * 10;
-        if (newX > initialPosition.x + distance || newX < initialPosition.x - distance) {
-            direction *= -1;
-        }
-        robot.moveMouse(newX, currentPosition.y);
-    }, speed);
-
-    // Position check interval
-    const checkIntervalId = setInterval(() => {
-        if (!running) return;
-        
-        const currentPosition = robot.getMousePos();
-        if (currentPosition.y !== initialPosition.y) {
-            stopNoIdle();
-        }
-    }, 100);
-
-    let durationTimeoutId = null;
-    let intervalTimeoutIds = [];
-
-    // Handle different modes
-    if (config.mode === 'timed') {
-        // Stop after specified duration
-        durationTimeoutId = setTimeout(() => {
-            stopNoIdle();
-            //NotificationManager.showNotification('No Idle stopped', `Movement stopped after ${config.duration} minute(s).`);
-        }, config.duration * 60 * 1000);
-    } else if (config.mode === 'interval') {
-        // Interval mode: alternate between active and paused indefinitely
-        const scheduleNextPhase = () => {
-            if (!running) return;
-
-            // Active phase
-            isPaused = false;
-            const activeTimeout = setTimeout(() => {
-                if (!running) return;
-                
-                // Pause phase
-                isPaused = true;
-                const pauseTimeout = setTimeout(() => {
-                    if (!running) return;
-                    
-                    // Reset mouse position and schedule next cycle
-                    robot.moveMouse(initialPosition.x, initialPosition.y);
-                    scheduleNextPhase();
-                }, config.pauseDuration * 60 * 1000);
-                
-                intervalTimeoutIds.push(pauseTimeout);
-            }, config.activeDuration * 60 * 1000);
-            
-            intervalTimeoutIds.push(activeTimeout);
-        };
-
-        // Start first cycle
-        scheduleNextPhase();
-    }
-
-    // Store active instance for cleanup
-    activeNoIdleInstance = {
-        running: () => running,
+    let errorMessage = '';
+    let stopped = false;
+    const instance = {
         stop: () => {
-            running = false;
-            clearInterval(movementIntervalId);
-            clearInterval(checkIntervalId);
-            if (durationTimeoutId) clearTimeout(durationTimeoutId);
-            intervalTimeoutIds.forEach(id => clearTimeout(id));
-            intervalTimeoutIds = [];
-            activeNoIdleInstance = null;
+            stopped = true;
+            worker.kill();
+            if (activeNoIdleInstance === instance) activeNoIdleInstance = null;
         }
     };
-
-    // Show notification
-    let modeText = 'continuous movement';
-    if (config.mode === 'timed') {
-        modeText = `${config.duration} minute(s)`;
-    } else if (config.mode === 'interval') {
-        modeText = `${config.activeDuration}min active / ${config.pauseDuration}min pause`;
-    }
-    
-    //const screenText = config.screenIndex === 0 ? 'primary screen' : 'secondary screen';
-    //NotificationManager.showNotification('No Idle activated', `Mouse movement started on ${screenText} (${modeText}).`);
+    activeNoIdleInstance = instance;
+    worker.stderr.on('data', data => {
+        errorMessage = (errorMessage + data.toString()).slice(-4096);
+    });
+    const reportError = message => {
+        console.error('No Idle:', message);
+        NotificationManager.showNotification('No Idle', 'Could not start mouse movement. ' + message);
+    };
+    worker.on('error', error => {
+        if (activeNoIdleInstance === instance) activeNoIdleInstance = null;
+        reportError(error.message);
+    });
+    worker.on('close', code => {
+        if (activeNoIdleInstance === instance) activeNoIdleInstance = null;
+        if (!stopped && code !== 0 && code !== null) {
+            reportError(errorMessage.trim() || 'Windows helper exited unexpectedly.');
+        }
+    });
 }
-
 /**
  * Stops the active No Idle instance
  */
@@ -211,6 +137,23 @@ function stopNoIdle() {
         activeNoIdleInstance.stop();
     }
 }
+
+// Handler to send available screens
+ipcMain.on('get-available-screens', (event) => {
+    const displays = screen.getAllDisplays();
+    const primaryDisplay = screen.getPrimaryDisplay();
+
+    const screenList = displays.map(display => ({
+        id: display.id,
+        isPrimary: display.id === primaryDisplay.id,
+        bounds: display.bounds
+    }));
+
+    // Sort so primary is first
+    screenList.sort((a, b) => b.isPrimary - a.isPrimary);
+
+    event.reply('available-screens', screenList);
+});
 
 // Set up IPC handler for starting No Idle
 ipcMain.on('start-no-idle', (event, config) => {

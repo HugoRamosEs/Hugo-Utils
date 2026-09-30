@@ -1,5 +1,5 @@
 const path = require('path');
-const sudo = require('sudo-prompt');
+const sudo = require('@vscode/sudo-prompt');
 const fs = require('fs');
 const NotificationManager = require('../../internal/NotificationManager.js');
 

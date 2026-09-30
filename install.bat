@@ -11,80 +11,30 @@ echo +------------------------------------------------------+
 rem Change to script directory
 cd /d "%~dp0"
 
-rem Check if Chocolatey is installed
-echo.
-echo Chocolatey installation check...
-choco -v >nul 2>&1
-if %errorlevel% neq 0 (
-    rem Chocolatey is not installed, install it
-    echo Chocolatey is not installed, installing Chocolatey...
-    @powershell -NoProfile -ExecutionPolicy Bypass -Command "iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))"
-) else (
-    echo Chocolatey is already installed.
-)
-
-rem Verify if Node.js is installed
-echo.
-echo Node.js installation check...
-node -v >nul 2>&1
-if %errorlevel% neq 0 (
-    echo Installing Node.js...
-    @powershell -NoProfile -ExecutionPolicy Bypass -Command "iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))"
-    choco install nodejs-lts -y
-) else (
-    echo Node.js is already installed.
-)
-
-rem Install pip and setuptools if Python is installed
-echo.
-echo Python installation check...
-python -c "import platform; print(platform.python_version())" >nul 2>&1
-if %errorlevel% neq 0 (
-    echo Python is not installed, installing Python...
-    choco install python -y
-    if %errorlevel% neq 0 (
-        echo Failed to install Python.
-        pause
-        goto :eof
-    )
-    rem Verify Python installation
-    python -c "import platform; print(platform.python_version())" >nul 2>&1
-    if %errorlevel% neq 0 (
-        echo Python installation failed.
-        pause
-        goto :eof
-    ) else (
-        echo Python installed successfully.
-    )
-) else (
-    echo Python is already installed.
-)
-
-rem Install pip and setuptools
-echo Installing pip and setuptools...
-python -m ensurepip --upgrade
-if %errorlevel% neq 0 (
-    echo Failed to install ensurepip.
+rem Node.js is the only separately installed runtime required.
+where node >nul 2>&1
+if errorlevel 1 (
+    echo Please install Node.js LTS from https://nodejs.org/ and run this installer again.
+    echo The optional native module tools are not required.
     pause
-    goto :eof
+    exit /b 1
 )
-python -m pip install --upgrade setuptools
-if %errorlevel% neq 0 (
-    echo Failed to install setuptools.
+where npm >nul 2>&1
+if errorlevel 1 (
+    echo npm was not found. Please repair your Node.js installation.
     pause
-    goto :eof
+    exit /b 1
 )
-echo pip and setuptools installed successfully.
-
-rem Install node-gyp global
-echo.
-echo Installing node-gyp global dependence...
-call npm install -g node-gyp@latest
-
 rem Install npm dependencies
+node -e "const [major, minor] = process.versions.node.split('.').map(Number); process.exit(major > 22 || (major === 22 && minor >= 12) ? 0 : 1)"
+if errorlevel 1 (
+    echo Node.js 22.12 or newer is required. Please install Node.js 24 LTS.
+    pause
+    exit /b 1
+)
 echo.
 echo Installing npm dependencies...
-call npm install
+call npm ci --ignore-scripts
 
 rem Check if there were any errors during npm install
 if %errorlevel% neq 0 (
@@ -95,11 +45,14 @@ if %errorlevel% neq 0 (
     goto :eof
 )
 
-rem Execute electron-rebuild
-echo.
-echo Executing electron-rebuild...
-call .\node_modules\.bin\electron-rebuild.cmd
-
+rem Download Electron explicitly, including when npm blocks lifecycle scripts.
+echo Installing Electron runtime...
+call npm run install:electron
+if errorlevel 1 (
+    echo Failed to install the Electron runtime.
+    pause
+    exit /b 1
+)
 rem Create Hugo-Utils.exe shortcut with custom icon
 echo.
 set "absolute_path=%~dp0"
@@ -109,7 +62,12 @@ set "arguments=%absolute_path%start.bat"
 set "icon_path=%absolute_path%src\img\icons\icon_64px.ico"
 
 echo Creating shortcut to Hugo-Utils.exe...
-powershell -Command "$WScriptShell = New-Object -ComObject WScript.Shell; $Shortcut = $WScriptShell.CreateShortcut('%lnk_path%'); $Shortcut.TargetPath = '%target_path%'; $Shortcut.Arguments = '%arguments%'; $Shortcut.IconLocation = '%icon_path%'; $Shortcut.WorkingDirectory = '%absolute_path%'; $Shortcut.Save()"
+powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; $WScriptShell = New-Object -ComObject WScript.Shell; $Shortcut = $WScriptShell.CreateShortcut($env:lnk_path); $Shortcut.TargetPath = $env:target_path; $Shortcut.Arguments = [char]34 + $env:arguments + [char]34; $Shortcut.IconLocation = $env:icon_path; $Shortcut.WorkingDirectory = $env:absolute_path; $Shortcut.Save()"
+if errorlevel 1 (
+    echo Failed to create the shortcut.
+    pause
+    exit /b 1
+)
 if exist "%lnk_path%" (
     echo Shortcut to Hugo-Utils.exe created successfully.
 ) else (
@@ -118,22 +76,14 @@ if exist "%lnk_path%" (
     goto :eof
 )
 
-rem Copy the shortcut to the user directory
-for /d %%i in (C:\Users\*) do (
-    if exist "%%i\AppData\Roaming" (
-        copy /y "%lnk_path%" "%%i\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\" >nul
-        if %errorlevel% neq 0 (
-            echo Failed to copy the shortcut to %%i\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\
-        )
-    )
-)
-
+rem Install shortcuts for the current user without administrator privileges.
+copy /y "%lnk_path%" "%APPDATA%\Microsoft\Windows\Start Menu\Programs\" >nul
 rem Ask the user if they want the program to run at Windows startup
 echo.
 set /p "startup=Do you want the program to run at Windows startup? (Y/N): "
 if /i "%startup%"=="Y" (
     echo Adding Hugo-Utils to Windows startup...
-    copy /y "%lnk_path%" "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp" >nul
+    copy /y "%lnk_path%" "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup" >nul
     if %errorlevel% neq 0 (
         echo Failed to add to Windows startup.
     ) else (
