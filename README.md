@@ -27,8 +27,6 @@ This section provides instructions on how to set up the application for optimal 
 ---
 Install Node.js 24 LTS (including npm); the minimum supported version is 22.12.0. Electron 44 requires 64-bit Windows (x64 or ARM64). No VS Code, Visual Studio Build Tools, Python, Chocolatey, or optional Node.js native build tools are required.
 
-No Idle uses Windows PowerShell and the .NET Framework included with Windows to access the Windows cursor APIs. It retains screen selection, continuous movement, timed movement, active/pause intervals, and cancellation when the mouse is moved vertically. Display coordinates are converted to physical pixels for scaled monitors. PowerShell must be allowed to run local scripts and load .NET types.
-
 ### Installation
 ---
 First, you need to download the application. You can do this from the [Releases](https://github.com/HugoRamosEs/Hugo-Utils/releases)  section. Alternatively, you can download the source code from ```<> Code``` and then click on ```Download ZIP```. However, please note that this version may include features that are still in development and not yet available in the official release.
