@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HugoUtils.App.Views.ImagesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HugoUtils.App.Controls"
+    xmlns:views="using:HugoUtils.App.Views"
+    NavigationCacheMode="Required">
+  <ScrollViewer>
+    <Grid>
+      <StackPanel Style="{StaticResource PageContentStyle}">
+        <TextBlock x:Uid="ImagesTitle" Style="{StaticResource PageTitleStyle}" />
+        <InfoBar
+            IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
+            Message="{x:Bind ViewModel.Message, Mode=OneWay}"
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
+        <Border
+            AllowDrop="True"
+            DragOver="OnDragOver"
+            Drop="OnDrop"
+            Style="{StaticResource CardStyle}">
+          <StackPanel Margin="0,12" HorizontalAlignment="Center" Spacing="8">
+            <FontIcon FontSize="32" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Glyph="&#xE8B9;" />
+            <TextBlock x:Uid="ImagesDrop" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+            <Button x:Uid="ImagesAdd" HorizontalAlignment="Center" AutomationProperties.AutomationId="ImagesAdd" Command="{x:Bind ViewModel.AddCommand}" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" />
+          </StackPanel>
+        </Border>
+        <TextBlock x:Uid="OptionsSection" Style="{StaticResource SectionTitleStyle}" />
+        <controls:SettingRow x:Uid="ImagesFormat" Glyph="&#xE8B9;">
+          <ComboBox AutomationProperties.AutomationId="ImagesFormat" MinWidth="120" SelectedIndex="{x:Bind ViewModel.FormatIndex, Mode=TwoWay}">
+            <ComboBoxItem Content="PNG" />
+            <ComboBoxItem Content="JPEG" />
+            <ComboBoxItem Content="WebP" />
+            <ComboBoxItem Content="ICO" />
+          </ComboBox>
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="ImagesQuality" Glyph="&#xE9E9;" Visibility="{x:Bind ViewModel.HasQuality, Mode=OneWay}">
+          <Slider AutomationProperties.AutomationId="ImagesQuality" Width="200" Maximum="100" Minimum="1" Value="{x:Bind ViewModel.Quality, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="ImagesSize" Glyph="&#xE740;">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <NumberBox x:Uid="ImagesWidth" AutomationProperties.AutomationId="ImagesWidth" MinWidth="120" Maximum="16383" Minimum="1" Value="{x:Bind ViewModel.Width, Mode=TwoWay}" />
+            <NumberBox x:Uid="ImagesHeight" AutomationProperties.AutomationId="ImagesHeight" MinWidth="120" Maximum="16383" Minimum="1" Value="{x:Bind ViewModel.Height, Mode=TwoWay}" />
+          </StackPanel>
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="ImagesAspect" Glyph="&#xE799;">
+          <ToggleSwitch AutomationProperties.AutomationId="ImagesAspect" IsOn="{x:Bind ViewModel.KeepAspectRatio, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <controls:WorkList ViewModel="{x:Bind ViewModel, Mode=OneTime}" />
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>

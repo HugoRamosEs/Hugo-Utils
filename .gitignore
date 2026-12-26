@@ -397,11 +397,5 @@ FodyWeavers.xsd
 # JetBrains Rider
 *.sln.iml
 
-# .bat maintenance
-src/functions/maintenance/*.bat
-
-# .lnk
-*.lnk
-
-# Environment settings (user-specific)
-settings.env
+# APM dependencies
+apm_modules/

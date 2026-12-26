@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Hugo-Utils</AssemblyName>
+    <RootNamespace>HugoUtils.App</RootNamespace>
+    <AssemblyTitle>Hugo-Utils</AssemblyTitle>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DefaultLanguage>en</DefaultLanguage>
+    <UseWinUI>true</UseWinUI>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+  <!-- The app carries its own runtime, so users do not install anything else. -->
+  <PropertyGroup>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <PublishAot>true</PublishAot>
+    <OptimizationPreference>Speed</OptimizationPreference>
+    <SatelliteResourceLanguages>en;es</SatelliteResourceLanguages>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <CsWinRTAotWarningLevel>2</CsWinRTAotWarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinUIAnalyzer" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" />
+    <ProjectReference Include="..\HugoUtils.Core\HugoUtils.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Windows App SDK copies all of its files, but the app does not use these ones. -->
+  <PropertyGroup>
+    <!-- 3D scenes, web pages, design tools, background tasks and push notifications. -->
+    <UnusedFiles>;DwmSceneI.dll;map.html;Microsoft.UI.Designer.dll;Microsoft.Web.WebView2.Core.dll;WebView2Loader.dll;</UnusedFiles>
+    <UnusedFiles>$(UnusedFiles);Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll;RestartAgent.exe;</UnusedFiles>
+    <UnusedFiles>$(UnusedFiles);Microsoft.WindowsAppRuntime.Bootstrap.dll;PushNotificationsLongRunningTask.ProxyStub.dll;</UnusedFiles>
+    <!-- Hugo-Utils.pri already contains these resources. -->
+    <UnusedFiles>$(UnusedFiles);Microsoft.UI.pri;Microsoft.UI.Xaml.Controls.pri;Microsoft.WindowsAppRuntime.pri;</UnusedFiles>
+  </PropertyGroup>
+  <Target Name="RemoveUnusedFiles" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.winmd'" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="$(UnusedFiles.Contains(';%(Filename)%(Extension);'))" />
+      <!-- Texts of the Windows controls in languages that the app does not have. -->
+      <ResolvedFileToPublish
+          Remove="@(ResolvedFileToPublish)"
+          Condition="'%(Extension)' == '.mui' and !$([System.String]::Copy('%(RelativePath)').StartsWith('en-')) and !$([System.String]::Copy('%(RelativePath)').StartsWith('es-'))" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NavHome.Content" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="NavShutdown.Content" xml:space="preserve">
+    <value>Shutdown</value>
+  </data>
+  <data name="NavNoIdle.Content" xml:space="preserve">
+    <value>No Idle</value>
+  </data>
+  <data name="NavPlugs.Content" xml:space="preserve">
+    <value>Smart plugs</value>
+  </data>
+  <data name="NavSystem.Content" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="NavImages.Content" xml:space="preserve">
+    <value>Image converter</value>
+  </data>
+  <data name="NavAudio.Content" xml:space="preserve">
+    <value>YouTube to MP3</value>
+  </data>
+  <data name="NavRandomizer.Content" xml:space="preserve">
+    <value>Random picker</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="HomeTitle.Text" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="CardShutdown" xml:space="preserve">
+    <value>Shut down the PC after some time or at a set time.</value>
+  </data>
+  <data name="CardNoIdle" xml:space="preserve">
+    <value>Move the mouse so the PC never goes idle.</value>
+  </data>
+  <data name="CardPlugs" xml:space="preserve">
+    <value>Switch your TP-Link Kasa plugs on and off.</value>
+  </data>
+  <data name="CardSystem" xml:space="preserve">
+    <value>Clean up, optimize and delete the AI chats.</value>
+  </data>
+  <data name="CardImages" xml:space="preserve">
+    <value>Convert and resize several images at once.</value>
+  </data>
+  <data name="CardAudio" xml:space="preserve">
+    <value>Save the audio of videos and playlists at 320 kbps.</value>
+  </data>
+  <data name="CardRandomizer" xml:space="preserve">
+    <value>Let chance decide for you.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Operation cancelled.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="NoInternet" xml:space="preserve">
+    <value>Could not connect to the Internet. Check the connection of this PC and try again.</value>
+  </data>
+  <data name="OptionsSection.Text" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="RemoveButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="RemoveButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="ShutdownTitle" xml:space="preserve">
+    <value>Shutdown</value>
+  </data>
+  <data name="ShutdownHeading.Text" xml:space="preserve">
+    <value>Shutdown</value>
+  </data>
+  <data name="ShutdownNew.Text" xml:space="preserve">
+    <value>Schedule a shutdown</value>
+  </data>
+  <data name="ShutdownQuick.Header" xml:space="preserve">
+    <value>Quick time</value>
+  </data>
+  <data name="ShutdownQuick.Description" xml:space="preserve">
+    <value>Starts counting when you click.</value>
+  </data>
+  <data name="ShutdownPreset15.Content" xml:space="preserve">
+    <value>15 min</value>
+  </data>
+  <data name="ShutdownPreset30.Content" xml:space="preserve">
+    <value>30 min</value>
+  </data>
+  <data name="ShutdownPreset60.Content" xml:space="preserve">
+    <value>1 h</value>
+  </data>
+  <data name="ShutdownPreset120.Content" xml:space="preserve">
+    <value>2 h</value>
+  </data>
+  <data name="ShutdownCustom.Header" xml:space="preserve">
+    <value>Custom time</value>
+  </data>
+  <data name="ShutdownCustom.Description" xml:space="preserve">
+    <value>Hours and minutes from now.</value>
+  </data>
+  <data name="ShutdownHours.Header" xml:space="preserve">
+    <value>Hours</value>
+  </data>
+  <data name="ShutdownMinutes.Header" xml:space="preserve">
+    <value>Minutes</value>
+  </data>
+  <data name="ShutdownExact.Header" xml:space="preserve">
+    <value>Set time</value>
+  </data>
+  <data name="ShutdownExact.Description" xml:space="preserve">
+    <value>If it has already passed, it will be tomorrow.</value>
+  </data>
+  <data name="ShutdownTime.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Shutdown time</value>
+  </data>
+  <data name="ShutdownSchedule.Content" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="ShutdownPostpone.Content" xml:space="preserve">
+    <value>Postpone 15 min</value>
+  </data>
+  <data name="ShutdownCancel.Content" xml:space="preserve">
+    <value>Cancel shutdown</value>
+  </data>
+  <data name="ShutdownNote.Text" xml:space="preserve">
+    <value>You will be warned 5 minutes and 1 minute before. All apps will be closed at that time, so save your work.</value>
+  </data>
+  <data name="ShutdownAt" xml:space="preserve">
+    <value>Shutting down at {0:t}</value>
+  </data>
+  <data name="ShutdownWarningOne" xml:space="preserve">
+    <value>The PC will shut down in 1 minute</value>
+  </data>
+  <data name="ShutdownWarningMany" xml:space="preserve">
+    <value>The PC will shut down in {0} minutes</value>
+  </data>
+  <data name="ShutdownWarningText" xml:space="preserve">
+    <value>Save your work or change your mind.</value>
+  </data>
+  <data name="Postpone15" xml:space="preserve">
+    <value>Postpone 15 min</value>
+  </data>
+  <data name="CancelShutdown" xml:space="preserve">
+    <value>Cancel shutdown</value>
+  </data>
+  <data name="NoIdle" xml:space="preserve">
+    <value>No Idle</value>
+  </data>
+  <data name="NoIdleTitle.Text" xml:space="preserve">
+    <value>No Idle</value>
+  </data>
+  <data name="NoIdleIntro.Text" xml:space="preserve">
+    <value>Moves the mouse from side to side to keep the PC active. To stop it, move the mouse up or down.</value>
+  </data>
+  <data name="NoIdleScreen.Header" xml:space="preserve">
+    <value>Screen</value>
+  </data>
+  <data name="NoIdleScreen.Description" xml:space="preserve">
+    <value>Where the mouse will move.</value>
+  </data>
+  <data name="NoIdleModeRow.Header" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="NoIdleModeRow.Description" xml:space="preserve">
+    <value>How long it stays active.</value>
+  </data>
+  <data name="NoIdleContinuous.Content" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="NoIdleTimed.Content" xml:space="preserve">
+    <value>Limited time</value>
+  </data>
+  <data name="NoIdleInterval.Content" xml:space="preserve">
+    <value>With pauses</value>
+  </data>
+  <data name="NoIdleDuration.Header" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="NoIdleDuration.Description" xml:space="preserve">
+    <value>In minutes, up to 24 hours.</value>
+  </data>
+  <data name="NoIdleActiveTime.Header" xml:space="preserve">
+    <value>Active time</value>
+  </data>
+  <data name="NoIdleActiveTime.Description" xml:space="preserve">
+    <value>In minutes.</value>
+  </data>
+  <data name="NoIdlePauseTime.Header" xml:space="preserve">
+    <value>Pause time</value>
+  </data>
+  <data name="NoIdlePauseTime.Description" xml:space="preserve">
+    <value>In minutes.</value>
+  </data>
+  <data name="NoIdleStart.Content" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="NoIdleStop.Content" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="NoIdleStatus.Text" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="NoIdleActive.Header" xml:space="preserve">
+    <value>No Idle is running</value>
+  </data>
+  <data name="NoIdleActive.Description" xml:space="preserve">
+    <value>The mouse is moving to keep the PC active.</value>
+  </data>
+  <data name="NoIdleRunning" xml:space="preserve">
+    <value>No Idle is running</value>
+  </data>
+  <data name="NoIdleInterrupted" xml:space="preserve">
+    <value>Stopped because you moved the mouse.</value>
+  </data>
+  <data name="NoIdleCompleted" xml:space="preserve">
+    <value>The configured time is over.</value>
+  </data>
+  <data name="NoIdleFailed" xml:space="preserve">
+    <value>Windows blocked the movement. This usually happens when the session is locked or an administrator window is active.</value>
+  </data>
+  <data name="NoIdleInvalid" xml:space="preserve">
+    <value>Times must be between 1 and 1440 minutes.</value>
+  </data>
+  <data name="ScreenPrimary" xml:space="preserve">
+    <value>Screen {0} (primary)</value>
+  </data>
+  <data name="ScreenOther" xml:space="preserve">
+    <value>Screen {0}</value>
+  </data>
+  <data name="RandomizerTitle.Text" xml:space="preserve">
+    <value>Random picker</value>
+  </data>
+  <data name="RandomizerInput.PlaceholderText" xml:space="preserve">
+    <value>Type an option and press Enter</value>
+  </data>
+  <data name="RandomizerInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>New option</value>
+  </data>
+  <data name="RandomizerAdd.Content" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="RandomizerPick.Content" xml:space="preserve">
+    <value>Pick at random</value>
+  </data>
+  <data name="RandomizerClear.Content" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="RandomizerEmpty.Text" xml:space="preserve">
+    <value>There are no options yet.</value>
+  </data>
+  <data name="ImagesTitle.Text" xml:space="preserve">
+    <value>Image converter</value>
+  </data>
+  <data name="ImagesDrop.Text" xml:space="preserve">
+    <value>Drop your images here</value>
+  </data>
+  <data name="ImagesAdd.Content" xml:space="preserve">
+    <value>Choose images</value>
+  </data>
+  <data name="ImagesFormat.Header" xml:space="preserve">
+    <value>Output format</value>
+  </data>
+  <data name="ImagesFormat.Description" xml:space="preserve">
+    <value>ICO creates an icon with every Windows size.</value>
+  </data>
+  <data name="ImagesQuality.Header" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="ImagesQuality.Description" xml:space="preserve">
+    <value>Lower quality makes smaller files.</value>
+  </data>
+  <data name="ImagesSize.Header" xml:space="preserve">
+    <value>Size in pixels</value>
+  </data>
+  <data name="ImagesSize.Description" xml:space="preserve">
+    <value>Leave it empty to keep the original.</value>
+  </data>
+  <data name="ImagesWidth.Header" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="ImagesHeight.Header" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="ImagesAspect.Header" xml:space="preserve">
+    <value>Keep proportions</value>
+  </data>
+  <data name="ImagesAspect.Description" xml:space="preserve">
+    <value>Keeps the image from being stretched.</value>
+  </data>
+  <data name="AudioTitle.Text" xml:space="preserve">
+    <value>YouTube to MP3</value>
+  </data>
+  <data name="AudioLink.Header" xml:space="preserve">
+    <value>Link to a video or playlist</value>
+  </data>
+  <data name="AudioLink.PlaceholderText" xml:space="preserve">
+    <value>https://www.youtube.com/watch?v=…</value>
+  </data>
+  <data name="AudioSearch.Content" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="AudioPlaylist.Header" xml:space="preserve">
+    <value>Add the whole playlist</value>
+  </data>
+  <data name="AudioPlaylist.Description" xml:space="preserve">
+    <value>If the link is a video inside a playlist, adds all its videos.</value>
+  </data>
+  <data name="AudioNote.Text" xml:space="preserve">
+    <value>Files are saved as 320 kbps MP3. Only download content you own or have permission to save.</value>
+  </data>
+  <data name="YouTubeError" xml:space="preserve">
+    <value>YouTube did not allow reading this video: “{0}”. If it happens with all of them, YouTube has changed and the app must be updated.</value>
+  </data>
+  <data name="WorkFolder.Header" xml:space="preserve">
+    <value>Output folder</value>
+  </data>
+  <data name="WorkOpenFolder.Content" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="WorkChooseFolder.Content" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="WorkStart.Content" xml:space="preserve">
+    <value>Convert</value>
+  </data>
+  <data name="WorkClear.Content" xml:space="preserve">
+    <value>Clear list</value>
+  </data>
+  <data name="WorkCancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="WorkSummary" xml:space="preserve">
+    <value>Converted {0} of {1}.</value>
+  </data>
+  <data name="SystemTitle.Text" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="CleanSection.Text" xml:space="preserve">
+    <value>Cleanup</value>
+  </data>
+  <data name="MaintenanceSection.Text" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="CleanUserTemp.Header" xml:space="preserve">
+    <value>Your temporary files</value>
+  </data>
+  <data name="CleanUserTemp.Description" xml:space="preserve">
+    <value>Files not used for more than a day.</value>
+  </data>
+  <data name="CleanWindowsTemp.Header" xml:space="preserve">
+    <value>Windows temporary files</value>
+  </data>
+  <data name="CleanWindowsTemp.Description" xml:space="preserve">
+    <value>Needs administrator rights.</value>
+  </data>
+  <data name="CleanComponents.Header" xml:space="preserve">
+    <value>Old Windows components</value>
+  </data>
+  <data name="CleanComponents.Description" xml:space="preserve">
+    <value>Versions replaced by updates. It can take several minutes.</value>
+  </data>
+  <data name="RunDiskCleanup.Header" xml:space="preserve">
+    <value>Windows Disk Cleanup</value>
+  </data>
+  <data name="RunDiskCleanup.Description" xml:space="preserve">
+    <value>Runs every category: it also empties the recycle bin and deletes previous installations.</value>
+  </data>
+  <data name="CleanNow.Content" xml:space="preserve">
+    <value>Clean now</value>
+  </data>
+  <data name="CleanChats.Header" xml:space="preserve">
+    <value>AI chats</value>
+  </data>
+  <data name="CleanChats.Description" xml:space="preserve">
+    <value>Claude, Codex and Copilot. Deleted separately, choosing which ones to keep.</value>
+  </data>
+  <data name="ChatsTitle.Text" xml:space="preserve">
+    <value>AI chats</value>
+  </data>
+  <data name="ChatsIntro.Text" xml:space="preserve">
+    <value>Chats saved on this PC. The selected ones will be deleted and will no longer appear in VS Code. Clear the ones you want to keep.</value>
+  </data>
+  <data name="ChatsRefresh.Content" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="ChatsEmpty.Text" xml:space="preserve">
+    <value>There are no saved chats.</value>
+  </data>
+  <data name="ChatsDelete" xml:space="preserve">
+    <value>Delete selected ({0})</value>
+  </data>
+  <data name="ChatsUntitled" xml:space="preserve">
+    <value>Untitled</value>
+  </data>
+  <data name="ChatsClose" xml:space="preserve">
+    <value>Close these apps first, because they would save the chats again: {0}.</value>
+  </data>
+  <data name="ChatsConfirmTitle" xml:space="preserve">
+    <value>Delete the selected chats ({0})?</value>
+  </data>
+  <data name="ChatsConfirmText" xml:space="preserve">
+    <value>They do not go to the recycle bin and cannot be recovered. The memories, settings and accounts of each assistant are kept.</value>
+  </data>
+  <data name="ChatsConfirmAccept" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="ChatsDeleted" xml:space="preserve">
+    <value>Deleted chats: {0}.</value>
+  </data>
+  <data name="ChatsPartial" xml:space="preserve">
+    <value>{0} of {1} chats were deleted. The rest are in use.</value>
+  </data>
+  <data name="CleanDone" xml:space="preserve">
+    <value>Cleanup completed. Space freed: {0:N0} MB.</value>
+  </data>
+  <data name="OptimizeDrives.Header" xml:space="preserve">
+    <value>Optimize drives</value>
+  </data>
+  <data name="OptimizeDrives.Description" xml:space="preserve">
+    <value>Defragments hard disks and optimizes SSDs.</value>
+  </data>
+  <data name="OptimizeNow.Content" xml:space="preserve">
+    <value>Optimize</value>
+  </data>
+  <data name="OptimizeDone" xml:space="preserve">
+    <value>All drives are optimized.</value>
+  </data>
+  <data name="RestartExplorer.Header" xml:space="preserve">
+    <value>Restart Explorer</value>
+  </data>
+  <data name="RestartExplorer.Description" xml:space="preserve">
+    <value>Fixes a frozen taskbar or desktop.</value>
+  </data>
+  <data name="RestartNow.Content" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="ExplorerDone" xml:space="preserve">
+    <value>Explorer has restarted.</value>
+  </data>
+  <data name="PlugsTitle.Text" xml:space="preserve">
+    <value>Smart plugs</value>
+  </data>
+  <data name="PlugsAdd.Header" xml:space="preserve">
+    <value>Add plugs</value>
+  </data>
+  <data name="PlugsAdd.Description" xml:space="preserve">
+    <value>Control your TP-Link Kasa plugs over the local network, with no account or cloud.</value>
+  </data>
+  <data name="PlugsSearch.Content" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="PlugsEmpty.Text" xml:space="preserve">
+    <value>There are no saved plugs yet.</value>
+  </data>
+  <data name="PlugsNone" xml:space="preserve">
+    <value>No new plugs were found.</value>
+  </data>
+  <data name="PlugsFound" xml:space="preserve">
+    <value>Plugs added: {0}.</value>
+  </data>
+  <data name="PlugOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="PlugOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="PlugChecking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="PlugOffline" xml:space="preserve">
+    <value>Not responding. It may be unplugged or on another network.</value>
+  </data>
+  <data name="PlugNoNetwork" xml:space="preserve">
+    <value>This PC is not connected to any network.</value>
+  </data>
+  <data name="PlugErrorNoNetwork" xml:space="preserve">
+    <value>This PC is not connected to any network. The plugs do not need Internet, but the PC must be connected, by Wi-Fi or cable, to the same router as them.</value>
+  </data>
+  <data name="PlugErrorNotFound" xml:space="preserve">
+    <value>No plug has responded. Check that they are plugged in, that you have already set them up with the Kasa app and that they are on the same network as this PC. A guest network or a VPN can also prevent it.</value>
+  </data>
+  <data name="PlugErrorNoResponse" xml:space="preserve">
+    <value>“{0}” is not responding. It may be unplugged, without Wi-Fi or on a different network from this PC.</value>
+  </data>
+  <data name="PlugErrorRejected" xml:space="preserve">
+    <value>“{0}” received the command but rejected it. Unplug it, plug it in again and retry.</value>
+  </data>
+  <data name="PlugOptions.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="PlugRename.Text" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="PlugRemove.Text" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="PlugRenameTitle" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="PlugRenameAccept" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="PlugRemoveTitle" xml:space="preserve">
+    <value>Remove the plug?</value>
+  </data>
+  <data name="PlugRemoveText" xml:space="preserve">
+    <value>"{0}" will no longer appear in the list. You can search for it again.</value>
+  </data>
+  <data name="PlugRemoveAccept" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="SettingsTitle.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="GeneralSection.Text" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="TraySection.Text" xml:space="preserve">
+    <value>Tray menu</value>
+  </data>
+  <data name="AboutSection.Text" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="SettingsRestart.Title" xml:space="preserve">
+    <value>Language change</value>
+  </data>
+  <data name="SettingsRestart.Message" xml:space="preserve">
+    <value>Restart the app to apply the new language.</value>
+  </data>
+  <data name="SettingsRestartNow.Content" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="SettingsTheme.Header" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="SettingsTheme.Description" xml:space="preserve">
+    <value>Colours of the app.</value>
+  </data>
+  <data name="ThemeSystem.Content" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
+  <data name="ThemeLight.Content" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ThemeDark.Content" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="SettingsLanguage.Header" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="SettingsLanguage.Description" xml:space="preserve">
+    <value>Language of the texts.</value>
+  </data>
+  <data name="LanguageSpanish.Content" xml:space="preserve">
+    <value>Spanish</value>
+  </data>
+  <data name="LanguageEnglish.Content" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageSystem.Content" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
+  <data name="SettingsStartup.Header" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="SettingsStartup.Description" xml:space="preserve">
+    <value>It will open in the tray, without showing the window.</value>
+  </data>
+  <data name="SettingsShowShutdown.Header" xml:space="preserve">
+    <value>Shutdown</value>
+  </data>
+  <data name="SettingsShowNoIdle.Header" xml:space="preserve">
+    <value>No Idle</value>
+  </data>
+  <data name="SettingsShowTools.Header" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="SettingsShowTools.Description" xml:space="preserve">
+    <value>Choose the ones shown in the menu.</value>
+  </data>
+  <data name="SettingsShowImages.Header" xml:space="preserve">
+    <value>Image converter</value>
+  </data>
+  <data name="SettingsShowAudio.Header" xml:space="preserve">
+    <value>YouTube to MP3</value>
+  </data>
+  <data name="SettingsShowRandomizer.Header" xml:space="preserve">
+    <value>Random picker</value>
+  </data>
+  <data name="SettingsShowSystem.Header" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="SettingsShowPlugs.Header" xml:space="preserve">
+    <value>Smart plugs</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>New version available: {0}</value>
+  </data>
+  <data name="UpdateOpen" xml:space="preserve">
+    <value>Open Hugo-Utils to install it.</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>You already have the latest version.</value>
+  </data>
+  <data name="UpdateReadOnly" xml:space="preserve">
+    <value>Hugo-Utils cannot be updated because Windows does not allow it to write in its folder. Move it to another place, such as Documents, and try again.</value>
+  </data>
+  <data name="UpdateBar.Message" xml:space="preserve">
+    <value>It will be downloaded and installed, and the app will open again by itself.</value>
+  </data>
+  <data name="UpdateInstall.Content" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="UpdateCheck.Content" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="SettingsReset.Header" xml:space="preserve">
+    <value>Reset settings</value>
+  </data>
+  <data name="SettingsReset.Description" xml:space="preserve">
+    <value>Returns to the default values. Your plugs are kept.</value>
+  </data>
+  <data name="SettingsResetNow.Content" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="ResetTitle" xml:space="preserve">
+    <value>Reset the settings?</value>
+  </data>
+  <data name="ResetText" xml:space="preserve">
+    <value>The theme, the language and the menu will return to their default values.</value>
+  </data>
+  <data name="ResetAccept" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Open Hugo-Utils</value>
+  </data>
+  <data name="TrayShutdown" xml:space="preserve">
+    <value>Shut down the PC in…</value>
+  </data>
+  <data name="Preset15" xml:space="preserve">
+    <value>15 minutes</value>
+  </data>
+  <data name="Preset30" xml:space="preserve">
+    <value>30 minutes</value>
+  </data>
+  <data name="Preset60" xml:space="preserve">
+    <value>1 hour</value>
+  </data>
+  <data name="Preset120" xml:space="preserve">
+    <value>2 hours</value>
+  </data>
+  <data name="TrayCustomTime" xml:space="preserve">
+    <value>Custom time…</value>
+  </data>
+  <data name="TrayStopNoIdle" xml:space="preserve">
+    <value>Stop No Idle</value>
+  </data>
+  <data name="TrayTools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="TrayClean" xml:space="preserve">
+    <value>Clean temporary files…</value>
+  </data>
+  <data name="TrayPlugs" xml:space="preserve">
+    <value>Smart plugs</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="SwitchOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="SwitchOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+</root>

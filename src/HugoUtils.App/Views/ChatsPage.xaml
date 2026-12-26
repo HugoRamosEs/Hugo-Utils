@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HugoUtils.App.Views.ChatsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:viewmodels="using:HugoUtils.App.ViewModels"
+    xmlns:views="using:HugoUtils.App.Views"
+    NavigationCacheMode="Required">
+  <ScrollViewer>
+    <Grid>
+      <StackPanel Style="{StaticResource PageContentStyle}">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Button
+              x:Uid="NavSystem"
+              Margin="0,0,0,12"
+              AutomationProperties.AutomationId="ChatsBack"
+              Click="OnSystemClick"
+              FontSize="28"
+              FontWeight="SemiBold"
+              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+              Padding="0"
+              Style="{StaticResource TextBlockButtonStyle}" />
+          <FontIcon Margin="0,0,0,8" AutomationProperties.AccessibilityView="Raw" FontSize="14" Glyph="&#xE76C;" />
+          <TextBlock x:Uid="ChatsTitle" Style="{StaticResource PageTitleStyle}" />
+        </StackPanel>
+        <InfoBar
+            IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
+            Message="{x:Bind ViewModel.Message, Mode=OneWay}"
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
+        <TextBlock x:Uid="ChatsIntro" Margin="0,0,0,8" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+        <StackPanel Style="{StaticResource ActionsStyle}">
+          <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+          <Button x:Uid="ChatsRefresh" AutomationProperties.AutomationId="ChatsRefresh" Command="{x:Bind ViewModel.FindCommand}" />
+          <Button
+              AutomationProperties.AutomationId="ChatsDelete"
+              Click="OnDeleteClick"
+              Content="{x:Bind ViewModel.DeleteText, Mode=OneWay}"
+              IsEnabled="{x:Bind ViewModel.CanDelete, Mode=OneWay}"
+              Style="{StaticResource AccentButtonStyle}" />
+        </StackPanel>
+        <ItemsRepeater Margin="17,8,0,0" ItemsSource="{x:Bind ViewModel.Groups, Mode=OneTime}">
+          <ItemsRepeater.Layout>
+            <StackLayout Orientation="Horizontal" Spacing="24" />
+          </ItemsRepeater.Layout>
+          <ItemsRepeater.ItemTemplate>
+            <DataTemplate x:DataType="viewmodels:ChatGroup">
+              <CheckBox MinWidth="0" AutomationProperties.AutomationId="ChatsGroup" Content="{x:Bind Title, Mode=OneTime}" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
+            </DataTemplate>
+          </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+        <TextBlock x:Uid="ChatsEmpty" Style="{StaticResource SecondaryTextStyle}" Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
+        <ItemsRepeater ItemsSource="{x:Bind ViewModel.Items, Mode=OneTime}">
+          <ItemsRepeater.Layout>
+            <StackLayout Spacing="4" />
+          </ItemsRepeater.Layout>
+          <ItemsRepeater.ItemTemplate>
+            <DataTemplate x:DataType="viewmodels:ChatItem">
+              <Border Padding="16,8" Style="{StaticResource CardStyle}">
+                <CheckBox
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    AutomationProperties.AutomationId="ChatsItem"
+                    AutomationProperties.Name="{x:Bind Title, Mode=OneTime}"
+                    IsChecked="{x:Bind IsSelected, Mode=TwoWay}">
+                  <StackPanel>
+                    <TextBlock Text="{x:Bind Title, Mode=OneTime}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Style="{StaticResource SecondaryTextStyle}" Text="{x:Bind Detail, Mode=OneTime}" />
+                  </StackPanel>
+                </CheckBox>
+              </Border>
+            </DataTemplate>
+          </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>

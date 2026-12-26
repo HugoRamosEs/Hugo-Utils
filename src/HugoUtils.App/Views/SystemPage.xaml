@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HugoUtils.App.Views.SystemPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HugoUtils.App.Controls"
+    xmlns:views="using:HugoUtils.App.Views"
+    NavigationCacheMode="Required">
+  <ScrollViewer>
+    <Grid>
+      <StackPanel Style="{StaticResource PageContentStyle}">
+        <TextBlock x:Uid="SystemTitle" Style="{StaticResource PageTitleStyle}" />
+        <InfoBar
+            IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
+            Message="{x:Bind ViewModel.Message, Mode=OneWay}"
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
+        <ProgressBar IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+        <TextBlock x:Uid="CleanSection" Style="{StaticResource SectionTitleStyle}" />
+        <controls:SettingRow x:Uid="CleanUserTemp" Glyph="&#xE77B;">
+          <ToggleSwitch AutomationProperties.AutomationId="CleanUserTemp" IsOn="{x:Bind ViewModel.CleanUserTemp, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="CleanWindowsTemp" Glyph="&#xE74D;">
+          <ToggleSwitch AutomationProperties.AutomationId="CleanWindowsTemp" IsOn="{x:Bind ViewModel.CleanWindowsTemp, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="CleanComponents" Glyph="&#xE9F5;">
+          <ToggleSwitch AutomationProperties.AutomationId="CleanComponents" IsOn="{x:Bind ViewModel.CleanComponents, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="RunDiskCleanup" Glyph="&#xEDA2;">
+          <ToggleSwitch AutomationProperties.AutomationId="RunDiskCleanup" IsOn="{x:Bind ViewModel.RunDiskCleanup, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <Button AutomationProperties.AutomationId="CleanChats" AutomationProperties.Name="{x:Bind ChatsRow.Header, Mode=OneWay}" Click="OnChatsClick" Style="{StaticResource CardButtonStyle}">
+          <controls:SettingRow x:Name="ChatsRow" x:Uid="CleanChats" Glyph="&#xE8BD;" Style="{StaticResource EmbeddedRowStyle}">
+            <FontIcon Width="16" FontSize="12" Glyph="&#xE76C;" />
+          </controls:SettingRow>
+        </Button>
+        <Button x:Uid="CleanNow" Margin="0,8,0,0" HorizontalAlignment="Right" AutomationProperties.AutomationId="CleanNow" Command="{x:Bind ViewModel.CleanCommand}" Style="{StaticResource AccentButtonStyle}" />
+        <TextBlock x:Uid="MaintenanceSection" Style="{StaticResource SectionTitleStyle}" />
+        <controls:SettingRow x:Uid="OptimizeDrives" Glyph="&#xEDA2;">
+          <Button x:Uid="OptimizeNow" AutomationProperties.AutomationId="OptimizeNow" MinWidth="120" Command="{x:Bind ViewModel.OptimizeCommand}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="RestartExplorer" Glyph="&#xE8B7;">
+          <Button x:Uid="RestartNow" AutomationProperties.AutomationId="RestartNow" MinWidth="120" Command="{x:Bind ViewModel.RestartExplorerCommand}" />
+        </controls:SettingRow>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HugoUtils.App.Views.NoIdlePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HugoUtils.App.Controls"
+    xmlns:views="using:HugoUtils.App.Views"
+    NavigationCacheMode="Required">
+  <ScrollViewer>
+    <Grid>
+      <StackPanel Style="{StaticResource PageContentStyle}">
+        <TextBlock x:Uid="NoIdleTitle" Style="{StaticResource PageTitleStyle}" />
+        <InfoBar
+            IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
+            Message="{x:Bind ViewModel.Message, Mode=OneWay}"
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
+        <TextBlock x:Uid="NoIdleIntro" Margin="0,0,0,12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+        <controls:SettingRow x:Uid="NoIdleScreen" Glyph="&#xE7F4;">
+          <ComboBox AutomationProperties.AutomationId="NoIdleScreen" MinWidth="200" IsEnabled="{x:Bind ViewModel.IsStopped, Mode=OneWay}" ItemsSource="{x:Bind ViewModel.Screens, Mode=OneTime}" SelectedIndex="{x:Bind ViewModel.ScreenIndex, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="NoIdleModeRow" Glyph="&#xE916;">
+          <ComboBox AutomationProperties.AutomationId="NoIdleMode" MinWidth="200" IsEnabled="{x:Bind ViewModel.IsStopped, Mode=OneWay}" SelectedIndex="{x:Bind ViewModel.ModeIndex, Mode=TwoWay}">
+            <ComboBoxItem x:Uid="NoIdleContinuous" />
+            <ComboBoxItem x:Uid="NoIdleTimed" />
+            <ComboBoxItem x:Uid="NoIdleInterval" />
+          </ComboBox>
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="NoIdleDuration" Glyph="&#xE823;" Visibility="{x:Bind ViewModel.IsTimed, Mode=OneWay}">
+          <NumberBox AutomationProperties.AutomationId="NoIdleDuration" MinWidth="120" Maximum="1440" Minimum="1" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.DurationMinutes, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.IsStopped, Mode=OneWay}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="NoIdleActiveTime" Glyph="&#xE768;" Visibility="{x:Bind ViewModel.IsInterval, Mode=OneWay}">
+          <NumberBox AutomationProperties.AutomationId="NoIdleActiveTime" MinWidth="120" Maximum="1440" Minimum="1" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.ActiveMinutes, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.IsStopped, Mode=OneWay}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="NoIdlePauseTime" Glyph="&#xE769;" Visibility="{x:Bind ViewModel.IsInterval, Mode=OneWay}">
+          <NumberBox AutomationProperties.AutomationId="NoIdlePauseTime" MinWidth="120" Maximum="1440" Minimum="1" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.PauseMinutes, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.IsStopped, Mode=OneWay}" />
+        </controls:SettingRow>
+        <StackPanel Style="{StaticResource ActionsStyle}">
+          <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.IsRunning, Mode=OneWay}" />
+          <TextBlock x:Uid="NoIdleStatus" Margin="0,0,8,0" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.IsRunning, Mode=OneWay}" />
+          <Button x:Uid="NoIdleStart" AutomationProperties.AutomationId="NoIdleStart" Command="{x:Bind ViewModel.StartCommand}" Visibility="{x:Bind ViewModel.IsStopped, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" />
+          <Button x:Uid="NoIdleStop" AutomationProperties.AutomationId="NoIdleStop" Command="{x:Bind ViewModel.StopCommand}" Visibility="{x:Bind ViewModel.IsRunning, Mode=OneWay}" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>
