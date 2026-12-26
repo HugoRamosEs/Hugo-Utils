@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HugoUtils.App.Views.PlugsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HugoUtils.App.Controls"
+    xmlns:viewmodels="using:HugoUtils.App.ViewModels"
+    xmlns:views="using:HugoUtils.App.Views"
+    NavigationCacheMode="Required">
+  <ScrollViewer>
+    <Grid>
+      <StackPanel Style="{StaticResource PageContentStyle}">
+        <TextBlock x:Uid="PlugsTitle" Style="{StaticResource PageTitleStyle}" />
+        <InfoBar
+            IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
+            Message="{x:Bind ViewModel.Message, Mode=OneWay}"
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
+        <controls:SettingRow x:Uid="PlugsAdd" Margin="0,0,0,8" Glyph="&#xE710;">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+            <Button x:Uid="PlugsSearch" AutomationProperties.AutomationId="PlugsSearch" MinWidth="120" Command="{x:Bind ViewModel.SearchCommand}" Style="{StaticResource AccentButtonStyle}" />
+          </StackPanel>
+        </controls:SettingRow>
+        <TextBlock x:Uid="PlugsEmpty" Style="{StaticResource SecondaryTextStyle}" Visibility="{x:Bind views:Converters.Invert(ViewModel.HasPlugs), Mode=OneWay}" />
+        <ItemsRepeater ItemsSource="{x:Bind ViewModel.Plugs, Mode=OneTime}">
+          <ItemsRepeater.Layout>
+            <StackLayout Spacing="4" />
+          </ItemsRepeater.Layout>
+          <ItemsRepeater.ItemTemplate>
+            <DataTemplate x:DataType="viewmodels:PlugItem">
+              <controls:SettingRow Description="{x:Bind Status, Mode=OneWay}" Glyph="&#xE945;" Header="{x:Bind Name, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <ToggleSwitch
+                      AutomationProperties.AutomationId="PlugSwitch"
+                      AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
+                      IsOn="{x:Bind IsOn, Mode=OneWay}"
+                      Tag="{x:Bind}"
+                      Toggled="OnToggled" />
+                  <Button x:Uid="PlugOptions" AutomationProperties.AutomationId="PlugOptions" Style="{StaticResource SubtleButtonStyle}">
+                    <FontIcon FontSize="16" Glyph="&#xE712;" />
+                    <Button.Flyout>
+                      <MenuFlyout>
+                        <MenuFlyoutItem x:Uid="PlugRename" AutomationProperties.AutomationId="PlugRename" Click="OnRenameClick" Tag="{x:Bind}">
+                          <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE70F;" /></MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem x:Uid="PlugRemove" AutomationProperties.AutomationId="PlugRemove" Click="OnRemoveClick" Tag="{x:Bind}">
+                          <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE74D;" /></MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                      </MenuFlyout>
+                    </Button.Flyout>
+                  </Button>
+                </StackPanel>
+              </controls:SettingRow>
+            </DataTemplate>
+          </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>

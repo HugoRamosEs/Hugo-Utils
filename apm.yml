@@ -1,0 +1,19 @@
+name: Hugo-Utils
+version: 2.0.0
+description: Agent skills used to develop Hugo-Utils
+author: Hugo Ramos
+# Which agent platforms to deploy to.
+# Resolution order: --target flag > this field > auto-detect from filesystem.
+# Accepted values: agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, vscode, windsurf
+targets:
+  - claude
+dependencies:
+  apm:
+    - microsoft/winappCli/plugins/winui/agent-plugin/skills/winui-design
+    - microsoft/winappCli/plugins/winui/agent-plugin/skills/winui-dev-workflow
+    - microsoft/winappCli/plugins/winui/agent-plugin/skills/winui-code-review
+    - microsoft/winappCli/plugins/winui/agent-plugin/skills/winui-packaging
+    - dotnet/skills/plugins/dotnet-advanced/skills/dotnet-pinvoke
+  mcp: []
+includes: auto
+scripts: {}

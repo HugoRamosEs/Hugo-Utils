@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HugoUtils.App.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HugoUtils.App.Controls"
+    xmlns:views="using:HugoUtils.App.Views"
+    NavigationCacheMode="Required">
+  <ScrollViewer>
+    <Grid>
+      <StackPanel Style="{StaticResource PageContentStyle}">
+        <TextBlock x:Uid="HomeTitle" Style="{StaticResource PageTitleStyle}" />
+        <controls:UpdateBar />
+        <controls:SettingRow
+            Glyph="&#xE7E8;"
+            Header="{x:Bind Shutdown.DeadlineText, Mode=OneWay}"
+            Description="{x:Bind Shutdown.Countdown, Mode=OneWay}"
+            Visibility="{x:Bind Shutdown.IsScheduled, Mode=OneWay}">
+          <Button x:Uid="ShutdownCancel" AutomationProperties.AutomationId="HomeCancelShutdown" Command="{x:Bind Shutdown.CancelCommand}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="NoIdleActive" Glyph="&#xE962;" Visibility="{x:Bind NoIdle.IsRunning, Mode=OneWay}">
+          <Button x:Uid="NoIdleStop" AutomationProperties.AutomationId="HomeStopNoIdle" Command="{x:Bind NoIdle.StopCommand}" />
+        </controls:SettingRow>
+        <ItemsRepeater x:Name="Cards" Margin="0,8,0,0">
+          <ItemsRepeater.Layout>
+            <UniformGridLayout ItemsStretch="Fill" MinColumnSpacing="8" MinItemHeight="72" MinItemWidth="352" MinRowSpacing="8" />
+          </ItemsRepeater.Layout>
+          <ItemsRepeater.ItemTemplate>
+            <DataTemplate x:DataType="views:HomeCard">
+              <Button
+                  AutomationProperties.AutomationId="{x:Bind Page, Mode=OneTime}"
+                  AutomationProperties.Name="{x:Bind Title, Mode=OneTime}"
+                  Click="OnCardClick"
+                  Padding="16,12"
+                  Style="{StaticResource CardButtonStyle}"
+                  Tag="{x:Bind Page, Mode=OneTime}">
+                <Grid ColumnSpacing="16">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <FontIcon FontSize="24" Style="{x:Bind Icon, Mode=OneTime}" />
+                  <StackPanel Grid.Column="1">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Title, Mode=OneTime}" />
+                    <TextBlock Style="{StaticResource SecondaryTextStyle}" Text="{x:Bind Description, Mode=OneTime}" />
+                  </StackPanel>
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>

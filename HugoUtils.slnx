@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/HugoUtils.App/HugoUtils.App.csproj" />
+    <Project Path="src/HugoUtils.Core/HugoUtils.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HugoUtils.Core.Tests/HugoUtils.Core.Tests.csproj" />
+  </Folder>
+</Solution>

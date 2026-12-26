@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HugoUtils.App.Views.ShutdownPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HugoUtils.App.Controls"
+    xmlns:views="using:HugoUtils.App.Views"
+    NavigationCacheMode="Required">
+  <ScrollViewer>
+    <Grid>
+      <StackPanel Style="{StaticResource PageContentStyle}">
+        <TextBlock x:Uid="ShutdownHeading" Style="{StaticResource PageTitleStyle}" />
+        <InfoBar
+            IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
+            Message="{x:Bind ViewModel.Message, Mode=OneWay}"
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
+        <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.IsScheduled, Mode=OneWay}">
+          <StackPanel HorizontalAlignment="Center" Spacing="4">
+            <TextBlock
+                HorizontalAlignment="Center"
+                AutomationProperties.AutomationId="ShutdownCountdown"
+                Style="{StaticResource DisplayTextBlockStyle}"
+                Text="{x:Bind ViewModel.Countdown, Mode=OneWay}" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="{x:Bind ViewModel.DeadlineText, Mode=OneWay}" />
+            <StackPanel Margin="0,12,0,0" HorizontalAlignment="Center" Orientation="Horizontal" Spacing="8">
+              <Button x:Uid="ShutdownPostpone" AutomationProperties.AutomationId="ShutdownPostpone" Command="{x:Bind ViewModel.PostponeCommand}" />
+              <Button x:Uid="ShutdownCancel" AutomationProperties.AutomationId="ShutdownCancel" Command="{x:Bind ViewModel.CancelCommand}" Style="{StaticResource AccentButtonStyle}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <TextBlock x:Uid="ShutdownNew" Style="{StaticResource SectionTitleStyle}" />
+        <controls:SettingRow x:Uid="ShutdownQuick" Glyph="&#xE916;">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Uid="ShutdownPreset15" AutomationProperties.AutomationId="ShutdownPreset15" Command="{x:Bind ViewModel.SchedulePresetCommand}" CommandParameter="15" />
+            <Button x:Uid="ShutdownPreset30" AutomationProperties.AutomationId="ShutdownPreset30" Command="{x:Bind ViewModel.SchedulePresetCommand}" CommandParameter="30" />
+            <Button x:Uid="ShutdownPreset60" AutomationProperties.AutomationId="ShutdownPreset60" Command="{x:Bind ViewModel.SchedulePresetCommand}" CommandParameter="60" />
+            <Button x:Uid="ShutdownPreset120" AutomationProperties.AutomationId="ShutdownPreset120" Command="{x:Bind ViewModel.SchedulePresetCommand}" CommandParameter="120" />
+          </StackPanel>
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="ShutdownCustom" Glyph="&#xE823;">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <NumberBox x:Uid="ShutdownHours" AutomationProperties.AutomationId="ShutdownHours" MinWidth="104" Maximum="99" Minimum="0" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.Hours, Mode=TwoWay}" />
+            <NumberBox x:Uid="ShutdownMinutes" AutomationProperties.AutomationId="ShutdownMinutes" MinWidth="104" Maximum="59" Minimum="0" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.Minutes, Mode=TwoWay}" />
+            <Button x:Uid="ShutdownSchedule" VerticalAlignment="Bottom" AutomationProperties.AutomationId="ShutdownScheduleCustom" Command="{x:Bind ViewModel.ScheduleCustomCommand}" />
+          </StackPanel>
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="ShutdownExact" Glyph="&#xE787;">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TimePicker x:Uid="ShutdownTime" AutomationProperties.AutomationId="ShutdownTime" Time="{x:Bind ViewModel.Time, Mode=TwoWay}" />
+            <Button x:Uid="ShutdownSchedule" AutomationProperties.AutomationId="ShutdownScheduleAt" Command="{x:Bind ViewModel.ScheduleAtCommand}" />
+          </StackPanel>
+        </controls:SettingRow>
+        <TextBlock x:Uid="ShutdownNote" Margin="0,8,0,0" Style="{StaticResource SecondaryTextStyle}" />
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>

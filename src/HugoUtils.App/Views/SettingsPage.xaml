@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HugoUtils.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HugoUtils.App.Controls"
+    NavigationCacheMode="Required">
+  <ScrollViewer>
+    <Grid>
+      <StackPanel Style="{StaticResource PageContentStyle}">
+        <TextBlock x:Uid="SettingsTitle" Style="{StaticResource PageTitleStyle}" />
+        <InfoBar x:Uid="SettingsRestart" IsClosable="False" IsOpen="{x:Bind ViewModel.NeedsRestart, Mode=OneWay}">
+          <InfoBar.ActionButton>
+            <Button x:Uid="SettingsRestartNow" AutomationProperties.AutomationId="SettingsRestartNow" Command="{x:Bind ViewModel.RestartCommand}" />
+          </InfoBar.ActionButton>
+        </InfoBar>
+        <TextBlock x:Uid="GeneralSection" Style="{StaticResource SectionTitleStyle}" />
+        <controls:SettingRow x:Uid="SettingsTheme" Glyph="&#xE790;">
+          <ComboBox AutomationProperties.AutomationId="SettingsTheme" MinWidth="200" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}">
+            <ComboBoxItem x:Uid="ThemeSystem" />
+            <ComboBoxItem x:Uid="ThemeLight" />
+            <ComboBoxItem x:Uid="ThemeDark" />
+          </ComboBox>
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="SettingsLanguage" Glyph="&#xF2B7;">
+          <ComboBox AutomationProperties.AutomationId="SettingsLanguage" MinWidth="200" SelectedIndex="{x:Bind ViewModel.LanguageIndex, Mode=TwoWay}">
+            <ComboBoxItem x:Uid="LanguageSystem" />
+            <ComboBoxItem x:Uid="LanguageSpanish" />
+            <ComboBoxItem x:Uid="LanguageEnglish" />
+          </ComboBox>
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="SettingsStartup" Glyph="&#xE7E8;">
+          <ToggleSwitch AutomationProperties.AutomationId="SettingsStartup" IsOn="{x:Bind ViewModel.RunAtStartup, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <TextBlock x:Uid="TraySection" Style="{StaticResource SectionTitleStyle}" />
+        <controls:SettingRow x:Uid="SettingsShowShutdown" Glyph="&#xE7E8;">
+          <ToggleSwitch AutomationProperties.AutomationId="SettingsShowShutdown" IsOn="{x:Bind ViewModel.ShowShutdown, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="SettingsShowNoIdle" Glyph="&#xE962;">
+          <ToggleSwitch AutomationProperties.AutomationId="SettingsShowNoIdle" IsOn="{x:Bind ViewModel.ShowNoIdle, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <Expander
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Stretch"
+            AutomationProperties.AutomationId="SettingsTools"
+            AutomationProperties.Name="{x:Bind ToolsRow.Header, Mode=OneWay}"
+            Padding="0">
+          <Expander.Header>
+            <controls:SettingRow x:Name="ToolsRow" x:Uid="SettingsShowTools" Glyph="&#xE74C;" Style="{StaticResource EmbeddedRowStyle}">
+              <ToggleSwitch AutomationProperties.AutomationId="SettingsShowTools" IsOn="{x:Bind ViewModel.ShowTools, Mode=TwoWay}" />
+            </controls:SettingRow>
+          </Expander.Header>
+          <StackPanel>
+            <controls:SettingRow x:Uid="SettingsShowImages" BorderThickness="0" IsEnabled="{x:Bind ViewModel.ShowTools, Mode=OneWay}" Style="{StaticResource NestedRowStyle}">
+              <ToggleSwitch AutomationProperties.AutomationId="SettingsShowImages" IsOn="{x:Bind ViewModel.ShowImages, Mode=TwoWay}" />
+            </controls:SettingRow>
+            <controls:SettingRow x:Uid="SettingsShowAudio" IsEnabled="{x:Bind ViewModel.ShowTools, Mode=OneWay}" Style="{StaticResource NestedRowStyle}">
+              <ToggleSwitch AutomationProperties.AutomationId="SettingsShowAudio" IsOn="{x:Bind ViewModel.ShowAudio, Mode=TwoWay}" />
+            </controls:SettingRow>
+            <controls:SettingRow x:Uid="SettingsShowRandomizer" IsEnabled="{x:Bind ViewModel.ShowTools, Mode=OneWay}" Style="{StaticResource NestedRowStyle}">
+              <ToggleSwitch AutomationProperties.AutomationId="SettingsShowRandomizer" IsOn="{x:Bind ViewModel.ShowRandomizer, Mode=TwoWay}" />
+            </controls:SettingRow>
+          </StackPanel>
+        </Expander>
+        <controls:SettingRow x:Uid="SettingsShowSystem" Glyph="&#xE90F;">
+          <ToggleSwitch AutomationProperties.AutomationId="SettingsShowSystem" IsOn="{x:Bind ViewModel.ShowSystem, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="SettingsShowPlugs" Glyph="&#xE945;">
+          <ToggleSwitch AutomationProperties.AutomationId="SettingsShowPlugs" IsOn="{x:Bind ViewModel.ShowPlugs, Mode=TwoWay}" />
+        </controls:SettingRow>
+        <TextBlock x:Uid="AboutSection" Style="{StaticResource SectionTitleStyle}" />
+        <controls:UpdateBar />
+        <controls:SettingRow Description="{x:Bind ViewModel.VersionText, Mode=OneTime}" Glyph="&#xE946;" Header="Hugo-Utils">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <HyperlinkButton AutomationProperties.AutomationId="SettingsGitHub" Content="GitHub" NavigateUri="https://github.com/HugoRamosEs/Hugo-Utils" />
+            <Button x:Uid="UpdateCheck" AutomationProperties.AutomationId="UpdateCheck" Command="{x:Bind Update.CheckCommand}" />
+          </StackPanel>
+        </controls:SettingRow>
+        <controls:SettingRow x:Uid="SettingsReset" Glyph="&#xE777;">
+          <Button x:Uid="SettingsResetNow" AutomationProperties.AutomationId="SettingsResetNow" MinWidth="120" Click="OnResetClick" />
+        </controls:SettingRow>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>

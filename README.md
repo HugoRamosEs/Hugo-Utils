@@ -1,48 +1,56 @@
 # Hugo-Utils
-![license](https://img.shields.io/badge/license-MIT-blue) ![type](https://img.shields.io/badge/type-app-orange) ![platform](https://img.shields.io/badge/platform-Windows-red)
 
-A desktop application built with Electron and Node.js, offering diverse functionalities including a computer shutdown timer, a randomizer, system cleaning and optimization tools, and more.
+Everyday tools for Windows in the notification area: shutdown timer, No Idle, TP-Link Kasa plugs, system cleanup, AI chat cleanup, image converter, YouTube to MP3 and random picker.
 
-> ⚠️ **NOT CROSS-PLATFORM** ⚠️  
-> The application is currently exclusive to Windows. Cross-platform functionality will be implemented in future updates.
+Runs on 64-bit (x64) Windows 10 version 2004 or later and Windows 11, in English and Spanish.
 
-<p align="center">
-    <img src="src/img/icons/icon_128px.png">
-</p>
+## Install
 
-## 🛠️ Build With 
-| Technology                                                            | Description                                                                                                                                                   |
-|-----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Node.js](https://nodejs.org/en/)                                     | A runtime environment that allows JavaScript to be executed outside of a web browser, commonly used for building server-side and networking applications. |
-| [Electron](https://www.electronjs.org/)                               | A framework for building cross-platform desktop applications with web technologies like JavaScript, HTML, and CSS.                                        |
-| [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) | A versatile scripting language primarily used for creating dynamic content on websites.                                                                   |
+Download one of these files from the [latest release](https://github.com/HugoRamosEs/Hugo-Utils/releases/latest):
 
-## 📄 License 
-This project is licensed under the [MIT](./LICENSE) license.
+- `Hugo-Utils-Setup.exe`: installer.
+- `Hugo-Utils-Setup.zip`: the same installer inside a ZIP file.
+- `Hugo-Utils-Portable.zip`: version that needs no installation. Extract it anywhere and open `Hugo-Utils.exe`. It saves its settings in its `Data` folder.
 
-## 📦 How to setup
-This section provides instructions on how to set up the application for optimal functionality.
+## Build and test
 
-### Prerequisites
----
-Install Node.js 24 LTS (including npm); the minimum supported version is 22.12.0. Electron 44 requires 64-bit Windows (x64 or ARM64). No VS Code, Visual Studio Build Tools, Python, Chocolatey, or optional Node.js native build tools are required.
+Prerequisites:
 
-### Installation
----
-First, you need to download the application. You can do this from the [Releases](https://github.com/HugoRamosEs/Hugo-Utils/releases)  section. Alternatively, you can download the source code from ```<> Code``` and then click on ```Download ZIP```. However, please note that this version may include features that are still in development and not yet available in the official release.
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- Only for the installer: Visual Studio with the **Desktop development with C++** workload, and [Inno Setup 6.7](https://jrsoftware.org/isinfo.php)
 
-After downloading, you need to extract the .zip file and navigate into the extracted folder. Within this folder, locate a file named ```install.bat```. Run this file normally (administrator privileges are not required) and then follow the subsequent steps provided.
+```powershell
+dotnet run --project src/HugoUtils.App   # Open the app without installing it
+dotnet test --solution HugoUtils.slnx    # Run the tests
+./scripts/build.ps1                      # Create the installer and the portable version in artifacts
+```
 
-![install](src/img/git/install.png)
+## Included programs
 
-Once executed without any errors, the app should now be operational.
+The app downloads nothing: these files are in `src/HugoUtils.Core/Binaries` and their versions change only when someone replaces them.
 
-To update after a failed RobotJS installation, run install.bat again. It removes the obsolete dependencies and downloads Electron without compiling native modules. Start the app using start.bat or the generated shortcut.
+| File | Version | Origin |
+|---|---|---|
+| `Tools/yt-dlp.exe` | 2026.12.12 | [yt-dlp](https://github.com/yt-dlp/yt-dlp/releases) |
+| `Tools/qjs.exe` | 0.19.0 | [QuickJS-ng](https://github.com/quickjs-ng/quickjs/releases), file `qjs-windows-x86_64.exe` |
+| `libwebp.dll`, `libsharpyuv.dll` | 1.6.0 | [libwebp](https://storage.googleapis.com/downloads.webmproject.org/releases/webp/index.html), compiled from its source code |
 
-### Dependency maintenance
+To update one, replace the file and change its version here, in `THIRD-PARTY-NOTICES.txt` and in `AudioTests.cs`. If YouTube to MP3 stops working with every video, update `yt-dlp.exe`.
 
-`package-lock.json` records the tested dependency tree. The installer uses `npm ci --ignore-scripts`, followed by `npm run install:electron` to download the runtime explicitly. Close Hugo-Utils before reinstalling dependencies.
+To compile libwebp, run this in the Visual Studio x64 command prompt:
 
-The maintained `@vscode/sudo-prompt` package provides the existing Windows UAC prompts for maintenance operations. It is a standalone JavaScript library and does not require VS Code or native compilation. TP-Link support remains on 5.0.0, its latest published version at the time of this update.
+```bat
+nmake /f Makefile.vc CFG=release-dynamic RTLIBCFG=static OBJDIR=out ARCH=x64 out\release-dynamic\x64\lib\libwebp_dll.lib
+```
 
-Run `npm test` for automated regression tests and `npm run test:smoke` on Windows for hidden-window Electron checks. The smoke checks simulate system commands; they do not shut down the computer, clean disks, or control real devices. Run `npm audit` to check currently reported dependency vulnerabilities. A clean audit is not a guarantee that the application has no security issues.
+## Release
+
+New work goes to `develop`, where GitHub Actions builds and tests every push. To publish a version, update `Version` in `Directory.Build.props`, add its changes to [CHANGELOG.md](CHANGELOG.md) and merge `develop` into `main`: GitHub Actions creates the files, the tag and the release with those changes. Without a new version number, nothing is published.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests go to `develop`.
+
+## License
+
+[MIT](LICENSE). The included libraries keep [their own licenses](THIRD-PARTY-NOTICES.txt).

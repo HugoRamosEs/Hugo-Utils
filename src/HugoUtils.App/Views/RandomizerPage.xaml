@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HugoUtils.App.Views.RandomizerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HugoUtils.App.Controls"
+    xmlns:viewmodels="using:HugoUtils.App.ViewModels"
+    xmlns:views="using:HugoUtils.App.Views"
+    NavigationCacheMode="Required">
+  <ScrollViewer>
+    <Grid>
+      <StackPanel Style="{StaticResource PageContentStyle}">
+        <TextBlock x:Uid="RandomizerTitle" Style="{StaticResource PageTitleStyle}" />
+        <Grid ColumnSpacing="8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBox
+              x:Uid="RandomizerInput"
+              AutomationProperties.AutomationId="RandomizerInput"
+              KeyDown="OnInputKeyDown"
+              Text="{x:Bind ViewModel.NewOption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          <Button x:Uid="RandomizerAdd" Grid.Column="1" AutomationProperties.AutomationId="RandomizerAdd" Command="{x:Bind ViewModel.AddCommand}" />
+        </Grid>
+        <StackPanel Style="{StaticResource ActionsStyle}">
+          <Button x:Uid="RandomizerClear" AutomationProperties.AutomationId="RandomizerClear" Command="{x:Bind ViewModel.ClearCommand}" />
+          <Button x:Uid="RandomizerPick" AutomationProperties.AutomationId="RandomizerPick" AllowFocusWhenDisabled="True" Click="OnPickClick" IsEnabled="{x:Bind ViewModel.CanPick, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" />
+        </StackPanel>
+        <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.HasOptions, Mode=OneWay}">
+          <controls:Roulette x:Name="Wheel" />
+          <TextBlock
+              MinHeight="52"
+              Margin="0,0,0,8"
+              HorizontalAlignment="Center"
+              AutomationProperties.AutomationId="RandomizerResult"
+              AutomationProperties.LiveSetting="Assertive"
+              Opacity="{x:Bind views:Converters.ToOpacity(ViewModel.HasResult), Mode=OneWay}"
+              Style="{StaticResource TitleLargeTextBlockStyle}"
+              Text="{x:Bind ViewModel.Result, Mode=OneWay}"
+              TextAlignment="Center"
+              TextWrapping="Wrap">
+            <TextBlock.OpacityTransition><ScalarTransition /></TextBlock.OpacityTransition>
+          </TextBlock>
+        </StackPanel>
+        <TextBlock x:Uid="RandomizerEmpty" Style="{StaticResource SecondaryTextStyle}" Visibility="{x:Bind views:Converters.Invert(ViewModel.HasOptions), Mode=OneWay}" />
+        <ItemsRepeater ItemsSource="{x:Bind ViewModel.Options, Mode=OneTime}">
+          <ItemsRepeater.Layout>
+            <StackLayout Spacing="4" />
+          </ItemsRepeater.Layout>
+          <ItemsRepeater.ItemTemplate>
+            <DataTemplate x:DataType="viewmodels:RandomizerOption">
+              <Grid Padding="16,4,4,4" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="{StaticResource ControlCornerRadius}">
+                <TextBlock Margin="0,0,48,0" VerticalAlignment="Center" Text="{x:Bind Text, Mode=OneTime}" TextWrapping="Wrap" />
+                <Button x:Uid="RemoveButton" HorizontalAlignment="Right" AutomationProperties.AutomationId="RemoveOption" Command="{x:Bind RemoveCommand}" Style="{StaticResource SubtleButtonStyle}">
+                  <FontIcon FontSize="16" Glyph="&#xE711;" />
+                </Button>
+              </Grid>
+            </DataTemplate>
+          </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>

@@ -1,21 +1,27 @@
-- **C# best practices**  
-  When generating C# code, always follow modern .NET conventions (C# 12 / .NET 8). Use `file-scoped namespaces`, `global using` directives, and enable nullable reference types. Prefer asynchronous APIs (`async`/`await`) with cancellation tokens, inject dependencies through ASP.NET Core’s built-in DI container, include XML doc-comments on public members, log via `ILogger<T>`.
- 
-- **Azure best practices**  
-  Default to Azure PaaS offerings and the Azure Well-Architected Framework (Security, Reliability, Performance Efficiency, Operational Excellence, Cost Optimization). Show deployments with **Terraform**. Use managed identities over secrets, store configuration in Azure App Configuration, and demonstrate monitoring with Azure Monitor / Application Insights. Never include hard-coded credentials.
- 
-- **Terraform best practices**  
-  Structure code as reusable modules.
- 
-- **Language**  
-  All generated code, comments, identifiers, commit messages, and explanatory text **must be written in English**.
- 
-- **Security & compliance**  
-  Apply the principle of least privilege in Azure RBAC examples.
- 
-- **Answer style**  
-  Provide concise, idiomatic examples. When multiple approaches exist, present the one aligned with Microsoft official guidance first and briefly note alternatives. Cite official Microsoft documentation or Learn references when helpful.
- 
-- **Follow Up**  
-  Ask clarifying questions when a request is unclear.
-  
+# Hugo-Utils
+
+Windows tray app in C# with .NET 10, WinUI 3 and Native AOT.
+
+## Structure
+
+- `src/HugoUtils.Core`: logic of each tool, without interface.
+- `src/HugoUtils.App`: interface, with MVVM (CommunityToolkit.Mvvm) and dependency injection.
+- `tests/HugoUtils.Core.Tests`: MSTest tests.
+- `installer`: Inno Setup script.
+
+## Rules
+
+- Write code, comments and commit messages in English.
+- Keep the build free of warnings. Fix the cause instead of suppressing the warning.
+- Document types and members with a multi-line `<summary>` of one or two short lines, plus `<param>` and `<returns>`.
+- Follow the Microsoft conventions and `.editorconfig`.
+- Use only code compatible with Native AOT: no reflection, `{x:Bind}` instead of `{Binding}`, and source generators for JSON and P/Invoke.
+- Use the Windows theme resources, so every page works in light and dark.
+- Put each text in both `Strings/en` and `Strings/es`.
+- Avoid new dependencies. Their versions go in `Directory.Packages.props`.
+
+## Commands
+
+- Run: `dotnet run --project src/HugoUtils.App`
+- Test: `dotnet test --solution HugoUtils.slnx`
+- Installer: `./scripts/build.ps1`

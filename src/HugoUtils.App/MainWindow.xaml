@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="HugoUtils.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="using:HugoUtils.App"
+    Title="Hugo-Utils">
+  <Window.SystemBackdrop>
+    <MicaBackdrop />
+  </Window.SystemBackdrop>
+  <Grid
+      x:Name="Root"
+      ActualThemeChanged="OnActualThemeChanged"
+      KeyboardAcceleratorPlacementMode="Hidden"
+      PointerPressed="OnPointerPressed">
+    <Grid.KeyboardAccelerators>
+      <KeyboardAccelerator Key="Left" Invoked="OnBackAccelerator" Modifiers="Menu" />
+    </Grid.KeyboardAccelerators>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <TitleBar
+        x:Name="AppTitleBar"
+        Title="Hugo-Utils"
+        BackRequested="OnBackRequested"
+        IsBackButtonEnabled="False"
+        IsBackButtonVisible="True"
+        IsPaneToggleButtonVisible="{x:Bind app:MainWindow.IsMinimal(Navigation.DisplayMode), Mode=OneWay}"
+        PaneToggleRequested="OnPaneToggleRequested">
+      <TitleBar.Resources>
+        <!-- Windows recommends the tall title bar when it contains buttons. -->
+        <x:Double x:Key="TitleBarCompactHeight">48</x:Double>
+        <SolidColorBrush x:Key="TitleBarBackButtonBackgroundDisabled" Color="Transparent" />
+      </TitleBar.Resources>
+    </TitleBar>
+    <NavigationView
+        x:Name="Navigation"
+        Grid.Row="1"
+        CompactModeThresholdWidth="1008"
+        ExpandedModeThresholdWidth="1008"
+        IsBackButtonVisible="Collapsed"
+        IsPaneToggleButtonVisible="False"
+        IsSettingsVisible="False"
+        IsTitleBarAutoPaddingEnabled="False"
+        ItemInvoked="OnItemInvoked"
+        OpenPaneLength="312"
+        SelectionChanged="OnSelectionChanged">
+      <NavigationView.Resources>
+        <!-- As in Windows Settings, the page is directly on the background of the window. -->
+        <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
+        <Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
+        <Thickness x:Key="NavigationViewMinimalContentGridBorderThickness">0</Thickness>
+        <!-- Same sizes as the menu of Windows Settings. -->
+        <Thickness x:Key="NavigationViewItemButtonMargin">16,2</Thickness>
+        <x:Double x:Key="NavigationViewItemOnLeftIconBoxHeight">20</x:Double>
+        <Style TargetType="NavigationViewItem">
+          <Setter Property="FocusVisualMargin" Value="16,2" />
+        </Style>
+        <!-- By default the text is one pixel lower than its icon. -->
+        <Thickness x:Key="NavigationViewItemContentPresenterMargin">4,-2,8,0</Thickness>
+      </NavigationView.Resources>
+      <NavigationView.MenuItems>
+        <NavigationViewItem x:Uid="NavHome" AutomationProperties.AutomationId="NavHome" Tag="Home">
+          <NavigationViewItem.Icon><FontIcon Style="{StaticResource HomeIcon}" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem x:Uid="NavShutdown" AutomationProperties.AutomationId="NavShutdown" Tag="Shutdown">
+          <NavigationViewItem.Icon><FontIcon Style="{StaticResource ShutdownIcon}" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem x:Uid="NavNoIdle" AutomationProperties.AutomationId="NavNoIdle" Tag="NoIdle">
+          <NavigationViewItem.Icon><FontIcon Style="{StaticResource NoIdleIcon}" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem x:Uid="NavPlugs" AutomationProperties.AutomationId="NavPlugs" Tag="Plugs">
+          <NavigationViewItem.Icon><FontIcon Style="{StaticResource PlugsIcon}" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem x:Uid="NavSystem" AutomationProperties.AutomationId="NavSystem" Tag="System">
+          <NavigationViewItem.Icon><FontIcon Style="{StaticResource SystemIcon}" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem x:Uid="NavImages" AutomationProperties.AutomationId="NavImages" Tag="Images">
+          <NavigationViewItem.Icon><FontIcon Style="{StaticResource ImagesIcon}" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem x:Uid="NavAudio" AutomationProperties.AutomationId="NavAudio" Tag="Audio">
+          <NavigationViewItem.Icon><FontIcon Style="{StaticResource AudioIcon}" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem x:Uid="NavRandomizer" AutomationProperties.AutomationId="NavRandomizer" Tag="Randomizer">
+          <NavigationViewItem.Icon><FontIcon Style="{StaticResource RandomizerIcon}" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+      </NavigationView.MenuItems>
+      <NavigationView.FooterMenuItems>
+        <NavigationViewItem x:Uid="NavSettings" AutomationProperties.AutomationId="NavSettings" Tag="Settings">
+          <NavigationViewItem.Icon><AnimatedIcon Foreground="{ThemeResource SettingsIconBrush}">
+              <AnimatedIcon.Source><AnimatedSettingsVisualSource xmlns="using:Microsoft.UI.Xaml.Controls.AnimatedVisuals" /></AnimatedIcon.Source>
+              <AnimatedIcon.FallbackIconSource><FontIconSource Glyph="&#xE713;" /></AnimatedIcon.FallbackIconSource>
+            </AnimatedIcon></NavigationViewItem.Icon>
+        </NavigationViewItem>
+      </NavigationView.FooterMenuItems>
+      <Frame x:Name="ContentFrame" Navigated="OnNavigated" />
+    </NavigationView>
+  </Grid>
+</Window>
