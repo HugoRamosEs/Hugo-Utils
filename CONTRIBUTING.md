@@ -21,6 +21,6 @@ Only the maintainer merges pull requests and publishes versions.
 - The project builds without warnings and every test passes.
 - New logic has tests.
 - New texts are in both `Strings/en` and `Strings/es`.
-- Changes that users notice are in the next version of [CHANGELOG.md](CHANGELOG.md), in one short line.
+- Changes that users notice are in the next version of [CHANGELOG.md](CHANGELOG.md), in one short line per feature.
 
 By contributing, you agree that your changes are published under the [MIT license](LICENSE).

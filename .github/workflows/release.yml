@@ -43,4 +43,4 @@ jobs:
         run: >
           gh release create "v$env:VERSION"
           artifacts/Hugo-Utils-Setup.exe artifacts/Hugo-Utils-Setup.zip artifacts/Hugo-Utils-Portable.zip
-          --target $env:GITHUB_SHA --title "Version $env:VERSION" --notes-file notes.md --latest
+          --target $env:GITHUB_SHA --title $env:VERSION --notes-file notes.md --latest
