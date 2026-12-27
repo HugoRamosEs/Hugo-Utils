@@ -48,3 +48,9 @@ dotnet_naming_style.static_prefix.capitalization = camel_case
 dotnet_naming_style.static_prefix.required_prefix = s_
 dotnet_naming_style.underscore_prefix.capitalization = camel_case
 dotnet_naming_style.underscore_prefix.required_prefix = _
+
+[tests/**.cs]
+# The project only runs on Windows, so the tests do not need to declare it.
+dotnet_diagnostic.MSTEST0084.severity = none
+# The tests are short, so they do not need to be cancelled.
+dotnet_diagnostic.MSTEST0049.severity = none

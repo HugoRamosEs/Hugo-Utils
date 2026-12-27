@@ -36,7 +36,7 @@ public sealed class ShutdownSchedulerTests
             _time.Advance(TimeSpan.FromSeconds(1));
         }
 
-        CollectionAssert.AreEqual(new[] { TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(1) }, warnings);
+        Assert.AreSequenceEqual(new[] { TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(1) }, warnings);
     }
 
     [TestMethod]

@@ -52,7 +52,7 @@ public sealed class UpdateTests
 
         string path = await service.DownloadAsync((await service.CheckAsync())!);
 
-        CollectionAssert.AreEqual(s_installer, await File.ReadAllBytesAsync(path));
+        Assert.AreSequenceEqual(s_installer, await File.ReadAllBytesAsync(path));
     }
 
     [TestMethod]

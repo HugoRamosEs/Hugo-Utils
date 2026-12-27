@@ -15,7 +15,7 @@ public sealed class PlugTests
         byte[] encrypted = KasaProtocol.Encrypt(KasaProtocol.GetInfoCommand);
 
         // First bytes of the well-known get_sysinfo request.
-        CollectionAssert.AreEqual(Convert.FromHexString("D0F281F88BFF9AF7D5EF94B6"), encrypted[..12]);
+        Assert.AreSequenceEqual(Convert.FromHexString("D0F281F88BFF9AF7D5EF94B6"), encrypted[..12]);
         Assert.AreEqual(KasaProtocol.GetInfoCommand, KasaProtocol.Decrypt(encrypted));
     }
 

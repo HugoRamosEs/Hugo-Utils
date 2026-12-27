@@ -73,9 +73,9 @@ public sealed class ChatCleanerTests
         Assert.IsTrue(File.Exists(archived));
         Assert.IsTrue(File.Exists(names));
         Assert.IsTrue(File.Exists(credentials));
-        CollectionAssert.AreEqual(new[] { Kept }, ReadColumn(state, "SELECT id FROM threads"));
-        CollectionAssert.AreEqual(new[] { Kept }, ReadColumn(state, "SELECT thread_id FROM tools"));
-        CollectionAssert.AreEqual(new[] { Deleted }, ReadColumn(memories, "SELECT thread_id FROM memories"));
+        Assert.AreSequenceEqual(new[] { Kept }, ReadColumn(state, "SELECT id FROM threads"));
+        Assert.AreSequenceEqual(new[] { Kept }, ReadColumn(state, "SELECT thread_id FROM tools"));
+        Assert.AreSequenceEqual(new[] { Deleted }, ReadColumn(memories, "SELECT thread_id FROM memories"));
     }
 
     [TestMethod]
@@ -122,7 +122,7 @@ public sealed class ChatCleanerTests
         IReadOnlyList<ChatSession> chats = await DeleteAsync(folder, ChatTool.Codex);
 
         Assert.AreEqual("Old", chats.Single(found => found.Id == Deleted).Title);
-        CollectionAssert.AreEqual(
+        Assert.AreSequenceEqual(
             new[]
             {
                 Fill("""{"persisted-atom-state":{"theme":"ñ","remote-thread-summaries-v3:local":[{"conversationId":"<kept>"}],"prompt-history":{"<kept>":["text"]}}}"""),
