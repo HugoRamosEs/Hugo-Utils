@@ -1,6 +1,6 @@
 # Hugo-Utils
 
-Everyday tools for Windows in the notification area: shutdown timer, No Idle, TP-Link Kasa plugs, system cleanup, AI chat cleanup, image converter, YouTube to MP3 and random picker.
+Everyday tools for Windows in the notification area: shutdown timer, No Idle, TP-Link Kasa plugs, system cleanup, AI chat cleanup and random picker.
 
 Runs on 64-bit (x64) Windows 10 version 2004 or later and Windows 11, in English and Spanish.
 
@@ -23,24 +23,6 @@ Prerequisites:
 dotnet run --project src/HugoUtils.App   # Open the app without installing it
 dotnet test --solution HugoUtils.slnx    # Run the tests
 ./scripts/build.ps1                      # Create the installer and the portable version in artifacts
-```
-
-## Included programs
-
-The app downloads nothing: these files are in `src/HugoUtils.Core/Binaries` and their versions change only when someone replaces them.
-
-| File | Version | Origin |
-|---|---|---|
-| `Tools/yt-dlp.exe` | 2026.12.12 | [yt-dlp](https://github.com/yt-dlp/yt-dlp/releases) |
-| `Tools/qjs.exe` | 0.19.0 | [QuickJS-ng](https://github.com/quickjs-ng/quickjs/releases), file `qjs-windows-x86_64.exe` |
-| `libwebp.dll`, `libsharpyuv.dll` | 1.6.0 | [libwebp](https://storage.googleapis.com/downloads.webmproject.org/releases/webp/index.html), compiled from its source code |
-
-To update one, replace the file and change its version here, in `THIRD-PARTY-NOTICES.txt` and in `AudioTests.cs`. If YouTube to MP3 stops working with every video, update `yt-dlp.exe`.
-
-To compile libwebp, run this in the Visual Studio x64 command prompt:
-
-```bat
-nmake /f Makefile.vc CFG=release-dynamic RTLIBCFG=static OBJDIR=out ARCH=x64 out\release-dynamic\x64\lib\libwebp_dll.lib
 ```
 
 ## Release

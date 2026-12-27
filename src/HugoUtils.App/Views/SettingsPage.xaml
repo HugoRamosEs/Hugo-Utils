@@ -39,29 +39,9 @@
         <controls:SettingRow x:Uid="SettingsShowNoIdle" Glyph="&#xE962;">
           <ToggleSwitch AutomationProperties.AutomationId="SettingsShowNoIdle" IsOn="{x:Bind ViewModel.ShowNoIdle, Mode=TwoWay}" />
         </controls:SettingRow>
-        <Expander
-            HorizontalAlignment="Stretch"
-            HorizontalContentAlignment="Stretch"
-            AutomationProperties.AutomationId="SettingsTools"
-            AutomationProperties.Name="{x:Bind ToolsRow.Header, Mode=OneWay}"
-            Padding="0">
-          <Expander.Header>
-            <controls:SettingRow x:Name="ToolsRow" x:Uid="SettingsShowTools" Glyph="&#xE74C;" Style="{StaticResource EmbeddedRowStyle}">
-              <ToggleSwitch AutomationProperties.AutomationId="SettingsShowTools" IsOn="{x:Bind ViewModel.ShowTools, Mode=TwoWay}" />
-            </controls:SettingRow>
-          </Expander.Header>
-          <StackPanel>
-            <controls:SettingRow x:Uid="SettingsShowImages" BorderThickness="0" IsEnabled="{x:Bind ViewModel.ShowTools, Mode=OneWay}" Style="{StaticResource NestedRowStyle}">
-              <ToggleSwitch AutomationProperties.AutomationId="SettingsShowImages" IsOn="{x:Bind ViewModel.ShowImages, Mode=TwoWay}" />
-            </controls:SettingRow>
-            <controls:SettingRow x:Uid="SettingsShowAudio" IsEnabled="{x:Bind ViewModel.ShowTools, Mode=OneWay}" Style="{StaticResource NestedRowStyle}">
-              <ToggleSwitch AutomationProperties.AutomationId="SettingsShowAudio" IsOn="{x:Bind ViewModel.ShowAudio, Mode=TwoWay}" />
-            </controls:SettingRow>
-            <controls:SettingRow x:Uid="SettingsShowRandomizer" IsEnabled="{x:Bind ViewModel.ShowTools, Mode=OneWay}" Style="{StaticResource NestedRowStyle}">
-              <ToggleSwitch AutomationProperties.AutomationId="SettingsShowRandomizer" IsOn="{x:Bind ViewModel.ShowRandomizer, Mode=TwoWay}" />
-            </controls:SettingRow>
-          </StackPanel>
-        </Expander>
+        <controls:SettingRow x:Uid="SettingsShowRandomizer" Glyph="&#xE8B1;">
+          <ToggleSwitch AutomationProperties.AutomationId="SettingsShowRandomizer" IsOn="{x:Bind ViewModel.ShowRandomizer, Mode=TwoWay}" />
+        </controls:SettingRow>
         <controls:SettingRow x:Uid="SettingsShowSystem" Glyph="&#xE90F;">
           <ToggleSwitch AutomationProperties.AutomationId="SettingsShowSystem" IsOn="{x:Bind ViewModel.ShowSystem, Mode=TwoWay}" />
         </controls:SettingRow>

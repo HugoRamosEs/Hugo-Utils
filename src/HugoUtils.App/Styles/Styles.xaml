@@ -12,8 +12,6 @@
       <SolidColorBrush x:Key="NoIdleIconBrush" Color="#0B7A75" />
       <SolidColorBrush x:Key="PlugsIconBrush" Color="#9D5D00" />
       <SolidColorBrush x:Key="SystemIconBrush" Color="#0067C0" />
-      <SolidColorBrush x:Key="ImagesIconBrush" Color="#744DA9" />
-      <SolidColorBrush x:Key="AudioIconBrush" Color="#BF0077" />
       <SolidColorBrush x:Key="RandomizerIconBrush" Color="#0F7B0F" />
       <SolidColorBrush x:Key="SettingsIconBrush" Color="#5A6069" />
     </ResourceDictionary>
@@ -23,8 +21,6 @@
       <SolidColorBrush x:Key="NoIdleIconBrush" Color="#3DD6C6" />
       <SolidColorBrush x:Key="PlugsIconBrush" Color="#FFC83D" />
       <SolidColorBrush x:Key="SystemIconBrush" Color="#60CDFF" />
-      <SolidColorBrush x:Key="ImagesIconBrush" Color="#B9A0FF" />
-      <SolidColorBrush x:Key="AudioIconBrush" Color="#FF8AC1" />
       <SolidColorBrush x:Key="RandomizerIconBrush" Color="#7BD672" />
       <SolidColorBrush x:Key="SettingsIconBrush" Color="#B4BAC2" />
     </ResourceDictionary>
@@ -34,8 +30,6 @@
       <SolidColorBrush x:Key="NoIdleIconBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="PlugsIconBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="SystemIconBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
-      <SolidColorBrush x:Key="ImagesIconBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
-      <SolidColorBrush x:Key="AudioIconBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="RandomizerIconBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="SettingsIconBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
     </ResourceDictionary>
@@ -64,16 +58,6 @@
   <Style x:Key="SystemIcon" TargetType="FontIcon">
     <Setter Property="Foreground" Value="{ThemeResource SystemIconBrush}" />
     <Setter Property="Glyph" Value="&#xE90F;" />
-  </Style>
-
-  <Style x:Key="ImagesIcon" TargetType="FontIcon">
-    <Setter Property="Foreground" Value="{ThemeResource ImagesIconBrush}" />
-    <Setter Property="Glyph" Value="&#xE8B9;" />
-  </Style>
-
-  <Style x:Key="AudioIcon" TargetType="FontIcon">
-    <Setter Property="Foreground" Value="{ThemeResource AudioIconBrush}" />
-    <Setter Property="Glyph" Value="&#xE8D6;" />
   </Style>
 
   <Style x:Key="RandomizerIcon" TargetType="FontIcon">
@@ -190,20 +174,11 @@
   </Style>
   <Style TargetType="controls:SettingRow" BasedOn="{StaticResource SettingRowStyle}" />
 
-  <!-- Row inside a button or an expander, which already draw the card. -->
+  <!-- Row inside a button, which already draws the card. -->
   <Style x:Key="EmbeddedRowStyle" TargetType="controls:SettingRow" BasedOn="{StaticResource SettingRowStyle}">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="MinHeight" Value="66" />
     <Setter Property="Padding" Value="0,12" />
-  </Style>
-
-  <!-- Row of an open expander, aligned with the text and the control of its header. -->
-  <Style x:Key="NestedRowStyle" TargetType="controls:SettingRow" BasedOn="{StaticResource SettingRowStyle}">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderBrush" Value="{ThemeResource DividerStrokeColorDefaultBrush}" />
-    <Setter Property="BorderThickness" Value="0,1,0,0" />
-    <Setter Property="MinHeight" Value="52" />
-    <Setter Property="Padding" Value="36,8,60,8" />
   </Style>
 </ResourceDictionary>

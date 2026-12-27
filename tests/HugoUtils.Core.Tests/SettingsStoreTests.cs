@@ -14,16 +14,13 @@ public sealed class SettingsStoreTests
         new SettingsStore(path).Update(settings =>
         {
             settings.Theme = AppTheme.Dark;
-            settings.ShowTools = false;
-            settings.ShowAudio = false;
+            settings.ShowRandomizer = false;
             settings.Plugs.Add(new SmartPlug("AA", "Air", "10.0.0.1"));
         });
 
         AppSettings loaded = new SettingsStore(path).Current;
         Assert.AreEqual(AppTheme.Dark, loaded.Theme);
-        Assert.IsFalse(loaded.ShowTools);
-        Assert.IsFalse(loaded.ShowAudio);
-        Assert.IsTrue(loaded.ShowImages);
+        Assert.IsFalse(loaded.ShowRandomizer);
         Assert.IsTrue(loaded.ShowSystem);
         Assert.AreEqual(new SmartPlug("AA", "Air", "10.0.0.1"), loaded.Plugs.Single());
     }

@@ -6,12 +6,10 @@ Each version published in [Releases](https://github.com/HugoRamosEs/Hugo-Utils/r
 
 - Rewritten as a native Windows 11 app: light and dark themes, English and Spanish, and nothing else to install.
 - Installation: installer or portable version, and the app updates itself.
-- YouTube to MP3: new converter at 320 kbps, for videos and playlists.
 - AI chats: new cleanup of Claude, Codex and Copilot chats.
-- Image converter: several images at once, in PNG, JPG, WebP and ICO.
 - Kasa: several plugs instead of one, and errors that explain what happened.
 - Shutdown timer: a warning before shutting down lets you postpone or cancel it.
-- League of Legends: launcher removed.
+- Image converter and League of Legends launcher: removed.
 
 ## 1.0.4
 

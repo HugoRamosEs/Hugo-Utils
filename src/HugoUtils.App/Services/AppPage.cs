@@ -26,16 +26,6 @@ public enum AppPage
     Randomizer,
 
     /// <summary>
-    /// Image converter.
-    /// </summary>
-    Images,
-
-    /// <summary>
-    /// YouTube to MP3 converter.
-    /// </summary>
-    Audio,
-
-    /// <summary>
     /// Windows maintenance.
     /// </summary>
     System,

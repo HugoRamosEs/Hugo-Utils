@@ -114,9 +114,9 @@ internal sealed class TrayMenu(
                 : CreateItem("NoIdle", "\uE962", () => windows.Show(AppPage.NoIdle)));
         }
 
-        if (current.ShowTools && (current.ShowImages || current.ShowAudio || current.ShowRandomizer))
+        if (current.ShowRandomizer)
         {
-            menu.Items.Add(CreateToolsMenu(current));
+            menu.Items.Add(CreateItem("NavRandomizer/Content", "\uE8B1", () => windows.Show(AppPage.Randomizer)));
         }
 
         if (current.ShowSystem)
@@ -158,27 +158,6 @@ internal sealed class TrayMenu(
             $"Preset{minutes}", "\uE916", () => RunAsync(() => scheduler.ScheduleAsync(TimeSpan.FromMinutes(minutes))))));
         items.Add(CreateItem("TrayCustomTime", "\uE70F", () => windows.Show(AppPage.Shutdown)));
         return CreateSubmenu("TrayShutdown", "\uE7E8", [.. items]);
-    }
-
-    private MenuFlyoutSubItem CreateToolsMenu(AppSettings current)
-    {
-        List<MenuFlyoutItemBase> items = [];
-        if (current.ShowImages)
-        {
-            items.Add(CreateItem("NavImages/Content", "\uE8B9", () => windows.Show(AppPage.Images)));
-        }
-
-        if (current.ShowAudio)
-        {
-            items.Add(CreateItem("NavAudio/Content", "\uE8D6", () => windows.Show(AppPage.Audio)));
-        }
-
-        if (current.ShowRandomizer)
-        {
-            items.Add(CreateItem("NavRandomizer/Content", "\uE8B1", () => windows.Show(AppPage.Randomizer)));
-        }
-
-        return CreateSubmenu("TrayTools", "\uE74C", [.. items]);
     }
 
     private MenuFlyoutItemBase CreatePlugsMenu()

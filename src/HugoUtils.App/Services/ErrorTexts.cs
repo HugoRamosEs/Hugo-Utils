@@ -1,4 +1,3 @@
-using HugoUtils.Core.Audio;
 using HugoUtils.Core.Plugs;
 
 namespace HugoUtils.App.Services;
@@ -17,7 +16,6 @@ internal static class ErrorTexts
     public static string Describe(this ILocalizer localizer, Exception exception) => exception switch
     {
         PlugException plug => localizer.Format($"PlugError{plug.Error}", plug.PlugName),
-        YouTubeException => localizer.Format("YouTubeError", exception.Message),
 
         // Without a status code, the server was never reached.
         HttpRequestException { StatusCode: null } => localizer.GetString("NoInternet"),

@@ -27,8 +27,6 @@ public sealed partial class HomePage : Page
             CreateCard(AppPage.NoIdle),
             CreateCard(AppPage.Plugs),
             CreateCard(AppPage.System),
-            CreateCard(AppPage.Images),
-            CreateCard(AppPage.Audio),
             CreateCard(AppPage.Randomizer),
         };
 

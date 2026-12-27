@@ -75,34 +75,7 @@ public sealed partial class SettingsViewModel(ISettingsStore store, ILocalizer l
     }
 
     /// <summary>
-    /// Gets or sets whether the tray menu shows the tools section.
-    /// </summary>
-    public bool ShowTools
-    {
-        get => store.Current.ShowTools;
-        set => Save(value != ShowTools, settings => settings.ShowTools = value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the tools section includes the image converter.
-    /// </summary>
-    public bool ShowImages
-    {
-        get => store.Current.ShowImages;
-        set => Save(value != ShowImages, settings => settings.ShowImages = value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the tools section includes the YouTube to MP3 converter.
-    /// </summary>
-    public bool ShowAudio
-    {
-        get => store.Current.ShowAudio;
-        set => Save(value != ShowAudio, settings => settings.ShowAudio = value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the tools section includes the random picker.
+    /// Gets or sets whether the tray menu shows the random picker.
     /// </summary>
     public bool ShowRandomizer
     {
