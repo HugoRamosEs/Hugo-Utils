@@ -9,6 +9,8 @@ namespace HugoUtils.App.ViewModels;
 /// <param name="items">Chats of the assistant.</param>
 public sealed partial class ChatGroup(string name, IReadOnlyList<ChatItem> items) : ObservableObject
 {
+    private bool _isUpdating;
+
     /// <summary>
     /// Gets the name of the assistant and its number of chats.
     /// </summary>
@@ -32,16 +34,32 @@ public sealed partial class ChatGroup(string name, IReadOnlyList<ChatItem> items
 
         set
         {
-            // Clicking a partial selection sends false, which clears it.
+            // The check box returns every state it receives. Null is a partial selection, never a click.
+            if (_isUpdating || value is not { } isSelected)
+            {
+                return;
+            }
+
+            _isUpdating = true;
             foreach (ChatItem item in items)
             {
-                item.IsSelected = value ?? false;
+                item.IsSelected = isSelected;
             }
+
+            _isUpdating = false;
+            Refresh();
         }
     }
 
     /// <summary>
     /// Updates the state after a change in the chats.
     /// </summary>
-    public void Refresh() => OnPropertyChanged(nameof(IsSelected));
+    public void Refresh()
+    {
+        // While its chats change one by one, the group would look partially selected.
+        if (!_isUpdating)
+        {
+            OnPropertyChanged(nameof(IsSelected));
+        }
+    }
 }

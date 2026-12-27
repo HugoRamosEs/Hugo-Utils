@@ -40,7 +40,7 @@
               IsEnabled="{x:Bind ViewModel.CanDelete, Mode=OneWay}"
               Style="{StaticResource AccentButtonStyle}" />
         </StackPanel>
-        <ItemsRepeater Margin="17,8,0,0" ItemsSource="{x:Bind ViewModel.Groups, Mode=OneTime}">
+        <ItemsRepeater Margin="0,8,0,0" HorizontalAlignment="Right" ItemsSource="{x:Bind ViewModel.Groups, Mode=OneTime}">
           <ItemsRepeater.Layout>
             <StackLayout Orientation="Horizontal" Spacing="24" />
           </ItemsRepeater.Layout>

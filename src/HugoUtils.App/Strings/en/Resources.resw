@@ -319,7 +319,7 @@
     <value>Delete the selected chats ({0})?</value>
   </data>
   <data name="ChatsConfirmText" xml:space="preserve">
-    <value>They do not go to the recycle bin and cannot be recovered. The memories, settings and accounts of each assistant are kept.</value>
+    <value>They do not go to the recycle bin and cannot be recovered. The temporary and test files that Claude created for them are also deleted. The memories, settings and accounts of each assistant are kept.</value>
   </data>
   <data name="ChatsConfirmAccept" xml:space="preserve">
     <value>Delete</value>

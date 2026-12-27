@@ -10,6 +10,7 @@ internal static class ChatFiles
 {
     private const int MaximumTitle = 120;
     private const int EdgeLength = 128 * 1024;
+    private const int StartLines = 50;
 
     /// <summary>
     /// Gets the files and folders whose name has a chat identifier.
@@ -47,7 +48,7 @@ internal static class ChatFiles
     {
         try
         {
-            using FileStream stream = new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using FileStream stream = OpenShared(path);
             string text = ReadBlock(stream, 0);
             if (stream.Length > EdgeLength)
             {
@@ -55,6 +56,34 @@ internal static class ChatFiles
             }
 
             return [.. text.Split('\n').Select(Parse).OfType<JsonNode>()];
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return [];
+        }
+    }
+
+    /// <summary>
+    /// Finds a property in the first lines of a log, which can be very long if they have images.
+    /// </summary>
+    /// <param name="path">Path of a file with a JSON object per line.</param>
+    /// <param name="name">Name of the property.</param>
+    /// <returns>Objects that mention the property.</returns>
+    public static List<JsonNode> ReadStart(string path, string name)
+    {
+        try
+        {
+            using StreamReader reader = new(OpenShared(path));
+            List<JsonNode> found = [];
+            for (int line = 0; line < StartLines && reader.ReadLine() is { } text; line++)
+            {
+                if (text.Contains(name, StringComparison.Ordinal) && Parse(text) is { } node)
+                {
+                    found.Add(node);
+                }
+            }
+
+            return found;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
@@ -128,6 +157,10 @@ internal static class ChatFiles
             ? DateTimeOffset.FromUnixTimeSeconds(time)
             : DateTimeOffset.FromUnixTimeMilliseconds(time);
     }
+
+    // The assistant can be writing the file at the same time.
+    private static FileStream OpenShared(string path) =>
+        new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
 
     private static string ReadBlock(FileStream stream, long position)
     {

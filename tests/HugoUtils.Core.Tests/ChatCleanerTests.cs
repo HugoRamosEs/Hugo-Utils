@@ -43,6 +43,41 @@ public sealed class ChatCleanerTests
     }
 
     [TestMethod]
+    public async Task Claude_DeletesOnlyTheTemporaryFilesOfTheChat()
+    {
+        using TemporaryFolder folder = new();
+        string deletedTests = Write(folder, @"temp\s\111\scratchpad\.git\object", "content");
+        File.SetAttributes(deletedTests, FileAttributes.ReadOnly);
+        string keptTests = Write(folder, @"temp\s\222\scratchpad\file", "content");
+        string sharedTests = Write(folder, @"temp\s\333\scratchpad\file", "content");
+        string ownFolder = Write(folder, @"repo\444\scratchpad\file", "content");
+        string unknown = Write(folder, @"temp\s\555\scratchpad\file", "content");
+        string deletedImage = Write(folder, $@"temp\project\{Deleted}\images\1.png", "content");
+        string deletedState = Write(folder, $@"temp\state-{Deleted}.json", "content");
+        string keptImage = Write(folder, $@"temp\project\{Kept}\images\1.png", "content");
+        string longLine = """{"message":{"content":"<text>"}}""".Replace("<text>", new string('a', 300_000), StringComparison.Ordinal);
+        Write(folder, $@".claude\projects\p\{Deleted}.jsonl",
+            longLine, Snapshot(@"temp\s\111"), Snapshot(@"temp\s\333"), Snapshot(@"repo\444"), Mention(@"temp\s\222"), longLine);
+        Write(folder, $@".claude\projects\p\{Kept}.jsonl", Snapshot(@"temp\s\222"), Snapshot(@"temp\s\333"));
+
+        await DeleteAsync(folder, ChatTool.Claude);
+
+        Assert.IsFalse(Directory.Exists(folder.File(@"temp\s\111")));
+        Assert.IsFalse(File.Exists(deletedImage));
+        Assert.IsFalse(File.Exists(deletedState));
+        Assert.IsTrue(File.Exists(keptTests));
+        Assert.IsTrue(File.Exists(keptImage));
+        Assert.IsTrue(File.Exists(sharedTests));
+        Assert.IsTrue(File.Exists(ownFolder));
+        Assert.IsTrue(File.Exists(unknown));
+
+        string Snapshot(string name) => AddPath("""{"attachment":{"snapshot":{"scratchpadDirectory":"<path>"}}}""", name);
+        string Mention(string name) => AddPath("""{"message":{"content":"scratchpadDirectory <path>"}}""", name);
+        string AddPath(string json, string name) => json.Replace(
+            "<path>", folder.File(name + @"\scratchpad").Replace(@"\", @"\\", StringComparison.Ordinal), StringComparison.Ordinal);
+    }
+
+    [TestMethod]
     public async Task Codex_DeletesTheChatItsSubagentsAndItsRows()
     {
         using TemporaryFolder folder = new();
@@ -156,7 +191,7 @@ public sealed class ChatCleanerTests
     }
 
     private static ChatCleaner CreateCleaner(TemporaryFolder folder) => new(new ChatFolders(
-        folder.File(".claude"), folder.File(".codex"), folder.File(".copilot"), [folder.File(@"Code\User")]));
+        folder.File(".claude"), folder.File("temp"), folder.File(".codex"), folder.File(".copilot"), [folder.File(@"Code\User")]));
 
     // Deletes only the first test chat and returns the chats found before.
     private static async Task<IReadOnlyList<ChatSession>> DeleteAsync(TemporaryFolder folder, ChatTool tool)
