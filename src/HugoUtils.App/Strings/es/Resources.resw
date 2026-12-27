@@ -85,16 +85,16 @@
     <value>Empieza a contar al pulsar.</value>
   </data>
   <data name="ShutdownPreset15.Content" xml:space="preserve">
-    <value>15 min</value>
+    <value>15 minutos</value>
   </data>
   <data name="ShutdownPreset30.Content" xml:space="preserve">
-    <value>30 min</value>
+    <value>30 minutos</value>
   </data>
   <data name="ShutdownPreset60.Content" xml:space="preserve">
-    <value>1 h</value>
+    <value>1 hora</value>
   </data>
   <data name="ShutdownPreset120.Content" xml:space="preserve">
-    <value>2 h</value>
+    <value>2 horas</value>
   </data>
   <data name="ShutdownCustom.Header" xml:space="preserve">
     <value>Tiempo personalizado</value>
@@ -121,7 +121,7 @@
     <value>Programar</value>
   </data>
   <data name="ShutdownPostpone.Content" xml:space="preserve">
-    <value>Posponer 15 min</value>
+    <value>Posponer 15 minutos</value>
   </data>
   <data name="ShutdownCancel.Content" xml:space="preserve">
     <value>Cancelar apagado</value>
@@ -142,7 +142,7 @@
     <value>Guarda tu trabajo o cambia de idea.</value>
   </data>
   <data name="Postpone15" xml:space="preserve">
-    <value>Posponer 15 min</value>
+    <value>Posponer 15 minutos</value>
   </data>
   <data name="CancelShutdown" xml:space="preserve">
     <value>Cancelar apagado</value>
