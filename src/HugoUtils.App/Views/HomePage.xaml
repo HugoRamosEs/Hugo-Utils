@@ -10,7 +10,7 @@
     <Grid>
       <StackPanel Style="{StaticResource PageContentStyle}">
         <TextBlock x:Uid="HomeTitle" Style="{StaticResource PageTitleStyle}" />
-        <controls:UpdateBar />
+        <controls:UpdateBar Visibility="{x:Bind views:Converters.IsAny(Update.HasUpdate, Update.IsMessageOpen), Mode=OneWay}" />
         <controls:SettingRow
             Glyph="&#xE7E8;"
             Header="{x:Bind Shutdown.DeadlineText, Mode=OneWay}"
@@ -21,9 +21,9 @@
         <controls:SettingRow x:Uid="NoIdleActive" Glyph="&#xE962;" Visibility="{x:Bind NoIdle.IsRunning, Mode=OneWay}">
           <Button x:Uid="NoIdleStop" AutomationProperties.AutomationId="HomeStopNoIdle" Command="{x:Bind NoIdle.StopCommand}" />
         </controls:SettingRow>
-        <ItemsRepeater x:Name="Cards" Margin="0,8,0,0">
+        <ItemsRepeater x:Name="Cards">
           <ItemsRepeater.Layout>
-            <UniformGridLayout ItemsStretch="Fill" MinColumnSpacing="8" MinItemHeight="72" MinItemWidth="352" MinRowSpacing="8" />
+            <UniformGridLayout ItemsStretch="Fill" MinColumnSpacing="4" MinItemHeight="68" MinItemWidth="352" MinRowSpacing="4" />
           </ItemsRepeater.Layout>
           <ItemsRepeater.ItemTemplate>
             <DataTemplate x:DataType="views:HomeCard">
@@ -39,7 +39,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                   </Grid.ColumnDefinitions>
-                  <FontIcon FontSize="24" Style="{x:Bind Icon, Mode=OneTime}" />
+                  <FontIcon FontSize="20" Style="{x:Bind Icon, Mode=OneTime}" />
                   <StackPanel Grid.Column="1">
                     <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Title, Mode=OneTime}" />
                     <TextBlock Style="{StaticResource SecondaryTextStyle}" Text="{x:Bind Description, Mode=OneTime}" />

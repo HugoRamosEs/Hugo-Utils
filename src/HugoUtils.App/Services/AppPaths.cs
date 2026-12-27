@@ -41,6 +41,11 @@ internal static class AppPaths
     public static string Updates => Path.Combine(Path.GetTempPath(), "Hugo-Utils");
 
     /// <summary>
+    /// Gets the path of the program that the installer creates to uninstall the app.
+    /// </summary>
+    public static string Uninstaller => Path.Combine(AppContext.BaseDirectory, "unins000.exe");
+
+    /// <summary>
     /// Gets the path of the error log.
     /// </summary>
     public static string ErrorLog => Path.Combine(s_data, "error.log");

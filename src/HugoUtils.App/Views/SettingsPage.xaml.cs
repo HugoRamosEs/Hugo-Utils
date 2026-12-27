@@ -38,4 +38,14 @@ public sealed partial class SettingsPage : Page
             ViewModel.Reset();
         }
     }
+
+    private async void OnUninstallClick(object sender, RoutedEventArgs e)
+    {
+        ILocalizer localizer = App.GetService<ILocalizer>();
+        if (await Dialogs.ConfirmAsync(
+            this, localizer.GetString("UninstallTitle"), localizer.GetString("UninstallText"), localizer.GetString("UninstallAccept")))
+        {
+            ViewModel.Uninstall();
+        }
+    }
 }

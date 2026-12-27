@@ -13,9 +13,11 @@
         <InfoBar
             IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
             Message="{x:Bind ViewModel.Message, Mode=OneWay}"
-            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
-        <ProgressBar IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
-        <TextBlock x:Uid="CleanSection" Style="{StaticResource SectionTitleStyle}" />
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}"
+            Style="{StaticResource MessageStyle}"
+            Visibility="{x:Bind ViewModel.IsMessageOpen, Mode=OneWay}" />
+        <ProgressBar Margin="0,0,0,12" IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+        <TextBlock x:Uid="CleanSection" Style="{StaticResource FirstSectionTitleStyle}" />
         <controls:SettingRow x:Uid="CleanUserTemp" Glyph="&#xE77B;">
           <ToggleSwitch AutomationProperties.AutomationId="CleanUserTemp" IsOn="{x:Bind ViewModel.CleanUserTemp, Mode=TwoWay}" />
         </controls:SettingRow>

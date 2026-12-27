@@ -16,6 +16,14 @@ public static class Converters
     public static Visibility Invert(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
 
     /// <summary>
+    /// Shows an element when at least one of two values is true.
+    /// </summary>
+    /// <param name="first">First value to check.</param>
+    /// <param name="second">Second value to check.</param>
+    /// <returns>Visibility of the element.</returns>
+    public static Visibility IsAny(bool first, bool second) => first || second ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>
     /// Makes an element transparent but keeps its space.
     /// </summary>
     /// <param name="isVisible">Whether the element is visible.</param>

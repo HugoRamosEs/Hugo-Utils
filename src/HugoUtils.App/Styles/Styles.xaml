@@ -65,14 +65,32 @@
     <Setter Property="Glyph" Value="&#xE8B1;" />
   </Style>
 
+  <!-- By default each title moves a different distance to the left, depending on its first letter. -->
   <Style x:Key="PageTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
-    <Setter Property="Margin" Value="0,0,0,12" />
+    <Setter Property="Margin" Value="0,0,0,16" />
+    <Setter Property="OpticalMarginAlignment" Value="None" />
     <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
   </Style>
 
   <Style x:Key="SectionTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
     <Setter Property="Margin" Value="0,24,0,4" />
     <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+  </Style>
+
+  <!-- Section right below the page title, which already leaves the space. -->
+  <Style x:Key="FirstSectionTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource SectionTitleStyle}">
+    <Setter Property="Margin" Value="0,0,0,4" />
+  </Style>
+
+  <!-- Text that explains a page, above its rows. -->
+  <Style x:Key="IntroTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+    <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+    <Setter Property="Margin" Value="0,0,0,8" />
+  </Style>
+
+  <!-- Result of an operation. A closed message must also be collapsed, or it would leave a gap. -->
+  <Style x:Key="MessageStyle" TargetType="InfoBar">
+    <Setter Property="Margin" Value="0,0,0,12" />
   </Style>
 
   <Style x:Key="SecondaryTextStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
@@ -87,8 +105,10 @@
     <Setter Property="Spacing" Value="4" />
   </Style>
 
+  <!-- The background of the cards also fills their border, so they are aligned with the texts and the buttons. -->
   <Style x:Key="CardStyle" TargetType="Border">
     <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+    <Setter Property="BackgroundSizing" Value="OuterBorderEdge" />
     <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadius}" />
@@ -98,6 +118,7 @@
   <!-- Card that opens a page. -->
   <Style x:Key="CardButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
     <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+    <Setter Property="BackgroundSizing" Value="OuterBorderEdge" />
     <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -138,6 +159,7 @@
               MinHeight="{TemplateBinding MinHeight}"
               Padding="{TemplateBinding Padding}"
               Background="{TemplateBinding Background}"
+              BackgroundSizing="OuterBorderEdge"
               BorderBrush="{TemplateBinding BorderBrush}"
               BorderThickness="{TemplateBinding BorderThickness}"
               CornerRadius="{TemplateBinding CornerRadius}"
