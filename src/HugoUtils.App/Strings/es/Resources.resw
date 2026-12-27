@@ -319,7 +319,7 @@
     <value>¿Borrar los chats seleccionados ({0})?</value>
   </data>
   <data name="ChatsConfirmText" xml:space="preserve">
-    <value>No van a la papelera y no se pueden recuperar. Las memorias, los ajustes y las cuentas de cada asistente se conservan.</value>
+    <value>No van a la papelera y no se pueden recuperar. También se borran los archivos temporales y de prueba que Claude creó para ellos. Las memorias, los ajustes y las cuentas de cada asistente se conservan.</value>
   </data>
   <data name="ChatsConfirmAccept" xml:space="preserve">
     <value>Borrar</value>

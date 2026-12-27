@@ -81,6 +81,7 @@ public sealed class ChatCleaner(ChatFolders folders) : IChatCleaner
             {
                 if (Directory.Exists(path))
                 {
+                    AllowDeletion(path);
                     Directory.Delete(path, recursive: true);
                 }
                 else
@@ -94,6 +95,16 @@ public sealed class ChatCleaner(ChatFolders folders) : IChatCleaner
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
             return false;
+        }
+    }
+
+    // Windows does not delete the read-only files, such as the ones of a Git repository. The links are never followed.
+    private static void AllowDeletion(string folder)
+    {
+        EnumerationOptions options = new() { RecurseSubdirectories = true, AttributesToSkip = FileAttributes.ReparsePoint };
+        foreach (FileInfo file in new DirectoryInfo(folder).EnumerateFiles("*", options).Where(file => file.IsReadOnly))
+        {
+            file.IsReadOnly = false;
         }
     }
 
