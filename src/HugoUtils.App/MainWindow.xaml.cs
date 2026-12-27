@@ -30,8 +30,6 @@ public sealed partial class MainWindow : Window
         [AppPage.Shutdown] = typeof(ShutdownPage),
         [AppPage.NoIdle] = typeof(NoIdlePage),
         [AppPage.Randomizer] = typeof(RandomizerPage),
-        [AppPage.Images] = typeof(ImagesPage),
-        [AppPage.Audio] = typeof(AudioPage),
         [AppPage.System] = typeof(SystemPage),
         [AppPage.Chats] = typeof(ChatsPage),
         [AppPage.Plugs] = typeof(PlugsPage),

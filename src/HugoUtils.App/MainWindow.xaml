@@ -76,12 +76,6 @@
         <NavigationViewItem x:Uid="NavSystem" AutomationProperties.AutomationId="NavSystem" Tag="System">
           <NavigationViewItem.Icon><FontIcon Style="{StaticResource SystemIcon}" /></NavigationViewItem.Icon>
         </NavigationViewItem>
-        <NavigationViewItem x:Uid="NavImages" AutomationProperties.AutomationId="NavImages" Tag="Images">
-          <NavigationViewItem.Icon><FontIcon Style="{StaticResource ImagesIcon}" /></NavigationViewItem.Icon>
-        </NavigationViewItem>
-        <NavigationViewItem x:Uid="NavAudio" AutomationProperties.AutomationId="NavAudio" Tag="Audio">
-          <NavigationViewItem.Icon><FontIcon Style="{StaticResource AudioIcon}" /></NavigationViewItem.Icon>
-        </NavigationViewItem>
         <NavigationViewItem x:Uid="NavRandomizer" AutomationProperties.AutomationId="NavRandomizer" Tag="Randomizer">
           <NavigationViewItem.Icon><FontIcon Style="{StaticResource RandomizerIcon}" /></NavigationViewItem.Icon>
         </NavigationViewItem>

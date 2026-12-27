@@ -27,12 +27,6 @@
   <data name="NavSystem.Content" xml:space="preserve">
     <value>System</value>
   </data>
-  <data name="NavImages.Content" xml:space="preserve">
-    <value>Image converter</value>
-  </data>
-  <data name="NavAudio.Content" xml:space="preserve">
-    <value>YouTube to MP3</value>
-  </data>
   <data name="NavRandomizer.Content" xml:space="preserve">
     <value>Random picker</value>
   </data>
@@ -54,12 +48,6 @@
   <data name="CardSystem" xml:space="preserve">
     <value>Clean up, optimize and delete the AI chats.</value>
   </data>
-  <data name="CardImages" xml:space="preserve">
-    <value>Convert and resize several images at once.</value>
-  </data>
-  <data name="CardAudio" xml:space="preserve">
-    <value>Save the audio of videos and playlists at 320 kbps.</value>
-  </data>
   <data name="CardRandomizer" xml:space="preserve">
     <value>Let chance decide for you.</value>
   </data>
@@ -74,9 +62,6 @@
   </data>
   <data name="NoInternet" xml:space="preserve">
     <value>Could not connect to the Internet. Check the connection of this PC and try again.</value>
-  </data>
-  <data name="OptionsSection.Text" xml:space="preserve">
-    <value>Options</value>
   </data>
   <data name="RemoveButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Remove</value>
@@ -266,90 +251,6 @@
   </data>
   <data name="RandomizerEmpty.Text" xml:space="preserve">
     <value>There are no options yet.</value>
-  </data>
-  <data name="ImagesTitle.Text" xml:space="preserve">
-    <value>Image converter</value>
-  </data>
-  <data name="ImagesDrop.Text" xml:space="preserve">
-    <value>Drop your images here</value>
-  </data>
-  <data name="ImagesAdd.Content" xml:space="preserve">
-    <value>Choose images</value>
-  </data>
-  <data name="ImagesFormat.Header" xml:space="preserve">
-    <value>Output format</value>
-  </data>
-  <data name="ImagesFormat.Description" xml:space="preserve">
-    <value>ICO creates an icon with every Windows size.</value>
-  </data>
-  <data name="ImagesQuality.Header" xml:space="preserve">
-    <value>Quality</value>
-  </data>
-  <data name="ImagesQuality.Description" xml:space="preserve">
-    <value>Lower quality makes smaller files.</value>
-  </data>
-  <data name="ImagesSize.Header" xml:space="preserve">
-    <value>Size in pixels</value>
-  </data>
-  <data name="ImagesSize.Description" xml:space="preserve">
-    <value>Leave it empty to keep the original.</value>
-  </data>
-  <data name="ImagesWidth.Header" xml:space="preserve">
-    <value>Width</value>
-  </data>
-  <data name="ImagesHeight.Header" xml:space="preserve">
-    <value>Height</value>
-  </data>
-  <data name="ImagesAspect.Header" xml:space="preserve">
-    <value>Keep proportions</value>
-  </data>
-  <data name="ImagesAspect.Description" xml:space="preserve">
-    <value>Keeps the image from being stretched.</value>
-  </data>
-  <data name="AudioTitle.Text" xml:space="preserve">
-    <value>YouTube to MP3</value>
-  </data>
-  <data name="AudioLink.Header" xml:space="preserve">
-    <value>Link to a video or playlist</value>
-  </data>
-  <data name="AudioLink.PlaceholderText" xml:space="preserve">
-    <value>https://www.youtube.com/watch?v=…</value>
-  </data>
-  <data name="AudioSearch.Content" xml:space="preserve">
-    <value>Add</value>
-  </data>
-  <data name="AudioPlaylist.Header" xml:space="preserve">
-    <value>Add the whole playlist</value>
-  </data>
-  <data name="AudioPlaylist.Description" xml:space="preserve">
-    <value>If the link is a video inside a playlist, adds all its videos.</value>
-  </data>
-  <data name="AudioNote.Text" xml:space="preserve">
-    <value>Files are saved as 320 kbps MP3. Only download content you own or have permission to save.</value>
-  </data>
-  <data name="YouTubeError" xml:space="preserve">
-    <value>YouTube did not allow reading this video: “{0}”. If it happens with all of them, YouTube has changed and the app must be updated.</value>
-  </data>
-  <data name="WorkFolder.Header" xml:space="preserve">
-    <value>Output folder</value>
-  </data>
-  <data name="WorkOpenFolder.Content" xml:space="preserve">
-    <value>Open</value>
-  </data>
-  <data name="WorkChooseFolder.Content" xml:space="preserve">
-    <value>Change</value>
-  </data>
-  <data name="WorkStart.Content" xml:space="preserve">
-    <value>Convert</value>
-  </data>
-  <data name="WorkClear.Content" xml:space="preserve">
-    <value>Clear list</value>
-  </data>
-  <data name="WorkCancel.Content" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="WorkSummary" xml:space="preserve">
-    <value>Converted {0} of {1}.</value>
   </data>
   <data name="SystemTitle.Text" xml:space="preserve">
     <value>System</value>
@@ -594,18 +495,6 @@
   <data name="SettingsShowNoIdle.Header" xml:space="preserve">
     <value>No Idle</value>
   </data>
-  <data name="SettingsShowTools.Header" xml:space="preserve">
-    <value>Tools</value>
-  </data>
-  <data name="SettingsShowTools.Description" xml:space="preserve">
-    <value>Choose the ones shown in the menu.</value>
-  </data>
-  <data name="SettingsShowImages.Header" xml:space="preserve">
-    <value>Image converter</value>
-  </data>
-  <data name="SettingsShowAudio.Header" xml:space="preserve">
-    <value>YouTube to MP3</value>
-  </data>
   <data name="SettingsShowRandomizer.Header" xml:space="preserve">
     <value>Random picker</value>
   </data>
@@ -677,9 +566,6 @@
   </data>
   <data name="TrayStopNoIdle" xml:space="preserve">
     <value>Stop No Idle</value>
-  </data>
-  <data name="TrayTools" xml:space="preserve">
-    <value>Tools</value>
   </data>
   <data name="TrayClean" xml:space="preserve">
     <value>Clean temporary files…</value>

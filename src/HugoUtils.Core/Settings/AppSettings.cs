@@ -23,22 +23,7 @@ public sealed class AppSettings
     public bool ShowShutdown { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets whether the tray menu shows the tools section.
-    /// </summary>
-    public bool ShowTools { get; set; } = true;
-
-    /// <summary>
-    /// Gets or sets whether the tools section includes the image converter.
-    /// </summary>
-    public bool ShowImages { get; set; } = true;
-
-    /// <summary>
-    /// Gets or sets whether the tools section includes the YouTube to MP3 converter.
-    /// </summary>
-    public bool ShowAudio { get; set; } = true;
-
-    /// <summary>
-    /// Gets or sets whether the tools section includes the random picker.
+    /// Gets or sets whether the tray menu shows the random picker.
     /// </summary>
     public bool ShowRandomizer { get; set; } = true;
 

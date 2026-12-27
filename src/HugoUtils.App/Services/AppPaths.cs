@@ -36,11 +36,6 @@ internal static class AppPaths
     public static string Settings => Path.Combine(s_data, "settings.json");
 
     /// <summary>
-    /// Gets the folder of the tools included with the app.
-    /// </summary>
-    public static string Tools => Path.Combine(AppContext.BaseDirectory, "Tools");
-
-    /// <summary>
     /// Gets the folder of the downloaded updates, which Windows can clean at any time.
     /// </summary>
     public static string Updates => Path.Combine(Path.GetTempPath(), "Hugo-Utils");

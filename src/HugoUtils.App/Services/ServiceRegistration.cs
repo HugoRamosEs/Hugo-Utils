@@ -1,8 +1,6 @@
 using HugoUtils.App.Tray;
 using HugoUtils.App.ViewModels;
-using HugoUtils.Core.Audio;
 using HugoUtils.Core.Chats;
-using HugoUtils.Core.Imaging;
 using HugoUtils.Core.Maintenance;
 using HugoUtils.Core.NoIdle;
 using HugoUtils.Core.Plugs;
@@ -46,8 +44,6 @@ internal static class ServiceRegistration
         services.AddSingleton<PlugService>();
         services.AddSingleton<IMaintenanceService, MaintenanceService>();
         services.AddSingleton<IChatCleaner>(_ => new ChatCleaner(ChatFolders.GetDefault()));
-        services.AddSingleton<IImageConverter, ImageConverter>();
-        services.AddSingleton<IAudioDownloader>(_ => new YouTubeAudioDownloader(AppPaths.Tools));
         services.AddSingleton<IUpdateService>(provider =>
             new GitHubUpdateService(provider.GetRequiredService<HttpClient>(), AppPaths.Version, AppPaths.Updates));
     }
@@ -58,7 +54,6 @@ internal static class ServiceRegistration
         services.AddSingleton<IUiDispatcher, UiDispatcher>();
         services.AddSingleton<IScreenService, ScreenService>();
         services.AddSingleton<IWindowService, WindowService>();
-        services.AddSingleton<IPickerService, PickerService>();
         services.AddSingleton<INotificationService, NotificationService>();
         services.AddSingleton<TrayMenu>();
         services.AddSingleton<TrayController>();
@@ -70,8 +65,6 @@ internal static class ServiceRegistration
         services.AddSingleton<ShutdownViewModel>();
         services.AddSingleton<NoIdleViewModel>();
         services.AddSingleton<RandomizerViewModel>();
-        services.AddSingleton<ImagesViewModel>();
-        services.AddSingleton<AudioViewModel>();
         services.AddSingleton<SystemViewModel>();
         services.AddSingleton<ChatsViewModel>();
         services.AddSingleton<PlugsViewModel>();
