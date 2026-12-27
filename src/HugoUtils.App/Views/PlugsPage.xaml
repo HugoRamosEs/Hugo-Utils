@@ -14,7 +14,9 @@
         <InfoBar
             IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
             Message="{x:Bind ViewModel.Message, Mode=OneWay}"
-            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}"
+            Style="{StaticResource MessageStyle}"
+            Visibility="{x:Bind ViewModel.IsMessageOpen, Mode=OneWay}" />
         <controls:SettingRow x:Uid="PlugsAdd" Margin="0,0,0,8" Glyph="&#xE710;">
           <StackPanel Orientation="Horizontal" Spacing="12">
             <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />

@@ -8,8 +8,9 @@
     <InfoBar
         IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
         Message="{x:Bind ViewModel.Message, Mode=OneWay}"
-        Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
-    <InfoBar x:Uid="UpdateBar" Title="{x:Bind ViewModel.Title, Mode=OneWay}" IsClosable="False" IsOpen="{x:Bind ViewModel.HasUpdate, Mode=OneWay}">
+        Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}"
+        Visibility="{x:Bind ViewModel.IsMessageOpen, Mode=OneWay}" />
+    <InfoBar x:Uid="UpdateBar" Title="{x:Bind ViewModel.Title, Mode=OneWay}" IsClosable="False" IsOpen="{x:Bind ViewModel.HasUpdate, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasUpdate, Mode=OneWay}">
       <InfoBar.ActionButton>
         <Button x:Uid="UpdateInstall" AutomationProperties.AutomationId="UpdateInstall" Command="{x:Bind ViewModel.InstallCommand}" />
       </InfoBar.ActionButton>

@@ -12,7 +12,7 @@
         <StackPanel Orientation="Horizontal" Spacing="12">
           <Button
               x:Uid="NavSystem"
-              Margin="0,0,0,12"
+              Margin="0,0,0,16"
               AutomationProperties.AutomationId="ChatsBack"
               Click="OnSystemClick"
               FontSize="28"
@@ -20,14 +20,16 @@
               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
               Padding="0"
               Style="{StaticResource TextBlockButtonStyle}" />
-          <FontIcon Margin="0,0,0,8" AutomationProperties.AccessibilityView="Raw" FontSize="14" Glyph="&#xE76C;" />
+          <FontIcon Margin="0,0,0,12" AutomationProperties.AccessibilityView="Raw" FontSize="14" Glyph="&#xE76C;" />
           <TextBlock x:Uid="ChatsTitle" Style="{StaticResource PageTitleStyle}" />
         </StackPanel>
         <InfoBar
             IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
             Message="{x:Bind ViewModel.Message, Mode=OneWay}"
-            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
-        <TextBlock x:Uid="ChatsIntro" Margin="0,0,0,8" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}"
+            Style="{StaticResource MessageStyle}"
+            Visibility="{x:Bind ViewModel.IsMessageOpen, Mode=OneWay}" />
+        <TextBlock x:Uid="ChatsIntro" Style="{StaticResource IntroTextStyle}" />
         <StackPanel Style="{StaticResource ActionsStyle}">
           <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
           <Button x:Uid="ChatsRefresh" AutomationProperties.AutomationId="ChatsRefresh" Command="{x:Bind ViewModel.FindCommand}" />

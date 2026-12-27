@@ -23,10 +23,13 @@
               Text="{x:Bind ViewModel.NewOption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
           <Button x:Uid="RandomizerAdd" Grid.Column="1" AutomationProperties.AutomationId="RandomizerAdd" Command="{x:Bind ViewModel.AddCommand}" />
         </Grid>
-        <StackPanel Style="{StaticResource ActionsStyle}">
-          <Button x:Uid="RandomizerClear" AutomationProperties.AutomationId="RandomizerClear" Command="{x:Bind ViewModel.ClearCommand}" />
-          <Button x:Uid="RandomizerPick" AutomationProperties.AutomationId="RandomizerPick" AllowFocusWhenDisabled="True" Click="OnPickClick" IsEnabled="{x:Bind ViewModel.CanPick, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" />
-        </StackPanel>
+        <Grid>
+          <TextBlock x:Uid="RandomizerEmpty" VerticalAlignment="Center" Style="{StaticResource SecondaryTextStyle}" Visibility="{x:Bind views:Converters.Invert(ViewModel.HasOptions), Mode=OneWay}" />
+          <StackPanel Style="{StaticResource ActionsStyle}">
+            <Button x:Uid="RandomizerClear" AutomationProperties.AutomationId="RandomizerClear" Command="{x:Bind ViewModel.ClearCommand}" />
+            <Button x:Uid="RandomizerPick" AutomationProperties.AutomationId="RandomizerPick" AllowFocusWhenDisabled="True" Click="OnPickClick" IsEnabled="{x:Bind ViewModel.CanPick, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" />
+          </StackPanel>
+        </Grid>
         <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.HasOptions, Mode=OneWay}">
           <controls:Roulette x:Name="Wheel" />
           <TextBlock
@@ -43,7 +46,6 @@
             <TextBlock.OpacityTransition><ScalarTransition /></TextBlock.OpacityTransition>
           </TextBlock>
         </StackPanel>
-        <TextBlock x:Uid="RandomizerEmpty" Style="{StaticResource SecondaryTextStyle}" Visibility="{x:Bind views:Converters.Invert(ViewModel.HasOptions), Mode=OneWay}" />
         <ItemsRepeater ItemsSource="{x:Bind ViewModel.Options, Mode=OneTime}">
           <ItemsRepeater.Layout>
             <StackLayout Spacing="4" />

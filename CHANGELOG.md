@@ -5,7 +5,7 @@ Each version published in [Releases](https://github.com/HugoRamosEs/Hugo-Utils/r
 ## 2.0.0
 
 - Rewritten as a native Windows 11 app: light and dark themes, English and Spanish, and nothing else to install.
-- Installation: installer or portable version, and the app updates itself.
+- Installation: installer or portable version, and the app can update and uninstall itself.
 - AI chats: new cleanup of Claude, Codex and Copilot chats.
 - Kasa: several plugs instead of one, and errors that explain what happened.
 - Shutdown timer: a warning before shutting down lets you postpone or cancel it.

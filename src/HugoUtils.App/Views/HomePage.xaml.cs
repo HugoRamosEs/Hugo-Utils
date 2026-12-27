@@ -44,6 +44,11 @@ public sealed partial class HomePage : Page
     /// </summary>
     public NoIdleViewModel NoIdle { get; } = App.GetService<NoIdleViewModel>();
 
+    /// <summary>
+    /// Gets the state of the updates.
+    /// </summary>
+    public UpdateViewModel Update { get; } = App.GetService<UpdateViewModel>();
+
     private void OnCardClick(object sender, RoutedEventArgs e) =>
         _windows.Show((AppPage)((Button)sender).Tag);
 }

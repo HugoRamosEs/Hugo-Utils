@@ -543,6 +543,24 @@
   <data name="ResetAccept" xml:space="preserve">
     <value>Reset</value>
   </data>
+  <data name="SettingsUninstall.Header" xml:space="preserve">
+    <value>Uninstall Hugo-Utils</value>
+  </data>
+  <data name="SettingsUninstall.Description" xml:space="preserve">
+    <value>Removes the app and its settings from this PC.</value>
+  </data>
+  <data name="SettingsUninstallNow.Content" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="UninstallTitle" xml:space="preserve">
+    <value>Uninstall Hugo-Utils?</value>
+  </data>
+  <data name="UninstallText" xml:space="preserve">
+    <value>The app, its settings and the list of plugs will be deleted from this PC.</value>
+  </data>
+  <data name="UninstallAccept" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Open Hugo-Utils</value>
   </data>

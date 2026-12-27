@@ -13,8 +13,10 @@
         <InfoBar
             IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
             Message="{x:Bind ViewModel.Message, Mode=OneWay}"
-            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
-        <TextBlock x:Uid="NoIdleIntro" Margin="0,0,0,12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}"
+            Style="{StaticResource MessageStyle}"
+            Visibility="{x:Bind ViewModel.IsMessageOpen, Mode=OneWay}" />
+        <TextBlock x:Uid="NoIdleIntro" Style="{StaticResource IntroTextStyle}" />
         <controls:SettingRow x:Uid="NoIdleScreen" Glyph="&#xE7F4;">
           <ComboBox AutomationProperties.AutomationId="NoIdleScreen" MinWidth="200" IsEnabled="{x:Bind ViewModel.IsStopped, Mode=OneWay}" ItemsSource="{x:Bind ViewModel.Screens, Mode=OneTime}" SelectedIndex="{x:Bind ViewModel.ScreenIndex, Mode=TwoWay}" />
         </controls:SettingRow>

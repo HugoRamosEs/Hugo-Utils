@@ -13,8 +13,10 @@
         <InfoBar
             IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
             Message="{x:Bind ViewModel.Message, Mode=OneWay}"
-            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}" />
-        <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.IsScheduled, Mode=OneWay}">
+            Severity="{x:Bind views:Converters.ToSeverity(ViewModel.IsError), Mode=OneWay}"
+            Style="{StaticResource MessageStyle}"
+            Visibility="{x:Bind ViewModel.IsMessageOpen, Mode=OneWay}" />
+        <Border Margin="0,0,0,20" Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.IsScheduled, Mode=OneWay}">
           <StackPanel HorizontalAlignment="Center" Spacing="4">
             <TextBlock
                 HorizontalAlignment="Center"
@@ -31,7 +33,7 @@
             </StackPanel>
           </StackPanel>
         </Border>
-        <TextBlock x:Uid="ShutdownNew" Style="{StaticResource SectionTitleStyle}" />
+        <TextBlock x:Uid="ShutdownNew" Style="{StaticResource FirstSectionTitleStyle}" />
         <controls:SettingRow x:Uid="ShutdownQuick" Glyph="&#xE916;">
           <StackPanel Orientation="Horizontal" Spacing="8">
             <Button x:Uid="ShutdownPreset15" AutomationProperties.AutomationId="ShutdownPreset15" Command="{x:Bind ViewModel.SchedulePresetCommand}" CommandParameter="15" />
@@ -41,9 +43,10 @@
           </StackPanel>
         </controls:SettingRow>
         <controls:SettingRow x:Uid="ShutdownCustom" Glyph="&#xE823;">
+          <!-- Both boxes and the space between them are as wide as the time picker below. -->
           <StackPanel Orientation="Horizontal" Spacing="8">
-            <NumberBox x:Uid="ShutdownHours" AutomationProperties.AutomationId="ShutdownHours" MinWidth="104" Maximum="99" Minimum="0" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.Hours, Mode=TwoWay}" />
-            <NumberBox x:Uid="ShutdownMinutes" AutomationProperties.AutomationId="ShutdownMinutes" MinWidth="104" Maximum="59" Minimum="0" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.Minutes, Mode=TwoWay}" />
+            <NumberBox x:Uid="ShutdownHours" AutomationProperties.AutomationId="ShutdownHours" Width="117" Maximum="99" Minimum="0" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.Hours, Mode=TwoWay}" />
+            <NumberBox x:Uid="ShutdownMinutes" AutomationProperties.AutomationId="ShutdownMinutes" Width="117" Maximum="59" Minimum="0" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.Minutes, Mode=TwoWay}" />
             <Button x:Uid="ShutdownSchedule" VerticalAlignment="Bottom" AutomationProperties.AutomationId="ShutdownScheduleCustom" Command="{x:Bind ViewModel.ScheduleCustomCommand}" />
           </StackPanel>
         </controls:SettingRow>

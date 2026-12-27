@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HugoUtils.App.Services;
@@ -10,8 +11,9 @@ namespace HugoUtils.App.ViewModels;
 /// Edits the preferences. Every change is saved immediately, as in Windows Settings.
 /// </summary>
 /// <param name="store">Store of the preferences.</param>
+/// <param name="app">Running application, which closes so the uninstaller can delete it.</param>
 /// <param name="localizer">Translated texts.</param>
-public sealed partial class SettingsViewModel(ISettingsStore store, ILocalizer localizer) : ObservableObject
+public sealed partial class SettingsViewModel(ISettingsStore store, App app, ILocalizer localizer) : ObservableObject
 {
     private static readonly string[] s_languages = ["", "es", "en"];
 
@@ -107,6 +109,11 @@ public sealed partial class SettingsViewModel(ISettingsStore store, ILocalizer l
     public bool NeedsRestart => store.Current.Language != _initialLanguage;
 
     /// <summary>
+    /// Gets whether the app was installed. The portable version has no uninstaller.
+    /// </summary>
+    public bool CanUninstall { get; } = File.Exists(AppPaths.Uninstaller);
+
+    /// <summary>
     /// Reads again whether the app starts with Windows, which can be changed from outside.
     /// </summary>
     public void RefreshStartup() => OnPropertyChanged(nameof(RunAtStartup));
@@ -118,6 +125,15 @@ public sealed partial class SettingsViewModel(ISettingsStore store, ILocalizer l
     {
         store.Reset();
         OnPropertyChanged(string.Empty);
+    }
+
+    /// <summary>
+    /// Closes the app and deletes it with its settings, showing only the progress.
+    /// </summary>
+    public void Uninstall()
+    {
+        Process.Start(new ProcessStartInfo(AppPaths.Uninstaller, "/SILENT") { UseShellExecute = true })?.Dispose();
+        app.Shutdown();
     }
 
     [RelayCommand]
