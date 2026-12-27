@@ -226,6 +226,23 @@ begin
   Result := True;
 end;
 
+{ By default the texts of a page have different margins and a large gap in the middle. }
+procedure InitializeWizard;
+var
+  Margin, CheckBoxMargin: Integer;
+begin
+  Margin := WizardForm.PageNameLabel.Left;
+  CheckBoxMargin := ScaleX(4);
+  WizardForm.PageNameLabel.Top := WizardForm.PageNameLabel.Top + ScaleY(8);
+  WizardForm.PageDescriptionLabel.Top := WizardForm.PageDescriptionLabel.Top + ScaleY(12);
+  WizardForm.PageDescriptionLabel.Left := Margin;
+  WizardForm.InnerNotebook.Width := WizardForm.InnerNotebook.Width + WizardForm.InnerNotebook.Left - Margin;
+  WizardForm.InnerNotebook.Left := Margin;
+  WizardForm.InnerNotebook.Top := WizardForm.InnerNotebook.Top - ScaleY(4);
+  WizardForm.TasksList.Left := WizardForm.TasksList.Left - CheckBoxMargin;
+  WizardForm.RunList.Left := WizardForm.RunList.Left - CheckBoxMargin;
+end;
+
 { Version 1 started with Windows, so version 2 suggests the same. }
 procedure CurPageChanged(CurPageID: Integer);
 begin
