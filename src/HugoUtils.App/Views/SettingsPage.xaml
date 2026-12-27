@@ -40,14 +40,14 @@
         <controls:SettingRow x:Uid="SettingsShowNoIdle" Glyph="&#xE962;">
           <ToggleSwitch AutomationProperties.AutomationId="SettingsShowNoIdle" IsOn="{x:Bind ViewModel.ShowNoIdle, Mode=TwoWay}" />
         </controls:SettingRow>
-        <controls:SettingRow x:Uid="SettingsShowRandomizer" Glyph="&#xE8B1;">
-          <ToggleSwitch AutomationProperties.AutomationId="SettingsShowRandomizer" IsOn="{x:Bind ViewModel.ShowRandomizer, Mode=TwoWay}" />
+        <controls:SettingRow x:Uid="SettingsShowPlugs" Glyph="&#xE945;">
+          <ToggleSwitch AutomationProperties.AutomationId="SettingsShowPlugs" IsOn="{x:Bind ViewModel.ShowPlugs, Mode=TwoWay}" />
         </controls:SettingRow>
         <controls:SettingRow x:Uid="SettingsShowSystem" Glyph="&#xE90F;">
           <ToggleSwitch AutomationProperties.AutomationId="SettingsShowSystem" IsOn="{x:Bind ViewModel.ShowSystem, Mode=TwoWay}" />
         </controls:SettingRow>
-        <controls:SettingRow x:Uid="SettingsShowPlugs" Glyph="&#xE945;">
-          <ToggleSwitch AutomationProperties.AutomationId="SettingsShowPlugs" IsOn="{x:Bind ViewModel.ShowPlugs, Mode=TwoWay}" />
+        <controls:SettingRow x:Uid="SettingsShowRandomizer" Glyph="&#xE8B1;">
+          <ToggleSwitch AutomationProperties.AutomationId="SettingsShowRandomizer" IsOn="{x:Bind ViewModel.ShowRandomizer, Mode=TwoWay}" />
         </controls:SettingRow>
         <TextBlock x:Uid="AboutSection" Style="{StaticResource SectionTitleStyle}" />
         <controls:UpdateBar Visibility="{x:Bind views:Converters.IsAny(Update.HasUpdate, Update.IsMessageOpen), Mode=OneWay}" />

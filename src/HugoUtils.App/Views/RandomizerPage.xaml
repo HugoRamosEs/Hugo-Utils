@@ -24,7 +24,8 @@
           <Button x:Uid="RandomizerAdd" Grid.Column="1" AutomationProperties.AutomationId="RandomizerAdd" Command="{x:Bind ViewModel.AddCommand}" />
         </Grid>
         <Grid>
-          <TextBlock x:Uid="RandomizerEmpty" VerticalAlignment="Center" Style="{StaticResource SecondaryTextStyle}" Visibility="{x:Bind views:Converters.Invert(ViewModel.HasOptions), Mode=OneWay}" />
+          <!-- The margin aligns it with the text inside the box. -->
+          <TextBlock x:Uid="RandomizerEmpty" Margin="11,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryTextStyle}" Visibility="{x:Bind views:Converters.Invert(ViewModel.HasOptions), Mode=OneWay}" />
           <StackPanel Style="{StaticResource ActionsStyle}">
             <Button x:Uid="RandomizerClear" AutomationProperties.AutomationId="RandomizerClear" Command="{x:Bind ViewModel.ClearCommand}" />
             <Button x:Uid="RandomizerPick" AutomationProperties.AutomationId="RandomizerPick" AllowFocusWhenDisabled="True" Click="OnPickClick" IsEnabled="{x:Bind ViewModel.CanPick, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" />

@@ -96,6 +96,7 @@ internal sealed class TrayMenu(
         menu.ShowAt(root, new FlyoutShowOptions { Position = new Point(0, 0), Placement = FlyoutPlacementMode.TopEdgeAlignedLeft });
     }
 
+    // The sections follow the order of the main window.
     private MenuFlyout CreateMenu()
     {
         AppSettings current = settings.Current;
@@ -114,22 +115,23 @@ internal sealed class TrayMenu(
                 : CreateItem("NoIdle", "\uE962", () => windows.Show(AppPage.NoIdle)));
         }
 
-        if (current.ShowRandomizer)
+        if (current.ShowPlugs)
         {
-            menu.Items.Add(CreateItem("NavRandomizer/Content", "\uE8B1", () => windows.Show(AppPage.Randomizer)));
+            menu.Items.Add(CreatePlugsMenu());
         }
 
         if (current.ShowSystem)
         {
             menu.Items.Add(CreateSubmenu("NavSystem/Content", "\uE90F",
-                CreateItem("RestartExplorer/Header", "\uE72C", () => RunAsync(maintenance.RestartExplorerAsync, "ExplorerDone")),
                 CreateItem("TrayClean", "\uE74D", () => windows.Show(AppPage.System)),
-                CreateItem("OptimizeDrives/Header", "\uEDA2", () => RunAsync(maintenance.OptimizeDrivesAsync, "OptimizeDone"))));
+                CreateItem("CleanChats/Header", "\uE8BD", () => windows.Show(AppPage.Chats)),
+                CreateItem("OptimizeDrives/Header", "\uEDA2", () => RunAsync(maintenance.OptimizeDrivesAsync, "OptimizeDone")),
+                CreateItem("RestartExplorer/Header", "\uE72C", () => RunAsync(maintenance.RestartExplorerAsync, "ExplorerDone"))));
         }
 
-        if (current.ShowPlugs)
+        if (current.ShowRandomizer)
         {
-            menu.Items.Add(CreatePlugsMenu());
+            menu.Items.Add(CreateItem("NavRandomizer/Content", "\uE8B1", () => windows.Show(AppPage.Randomizer)));
         }
 
         menu.Items.Add(new MenuFlyoutSeparator());
