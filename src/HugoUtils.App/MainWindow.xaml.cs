@@ -113,6 +113,18 @@ public sealed partial class MainWindow : Window
             area.X + ((area.Width - width) / 2), area.Y + ((area.Height - height) / 2), width, height));
     }
 
+    /// <summary>
+    /// Hides the window and leaves the app in the tray.
+    /// </summary>
+    public void HideToTray()
+    {
+        // WinUI does not free all the memory of a closed window, so the same one is used again without its page.
+        AppWindow.Hide();
+        Navigation.SelectedItem = null;
+        ContentFrame.Content = null;
+        _current = null;
+    }
+
     private static bool IsMinimal(NavigationViewDisplayMode mode) => mode == NavigationViewDisplayMode.Minimal;
 
     // The chats are an inner page of System, so they have no entry in the menu.
@@ -121,14 +133,10 @@ public sealed partial class MainWindow : Window
     private static bool TryGetPage(object? item, out AppPage page) =>
         Enum.TryParse((item as NavigationViewItem)?.Tag as string, out page);
 
-    // WinUI does not free all the memory of a closed window, so the same one is used again without its page.
     private void OnClosing(AppWindow sender, AppWindowClosingEventArgs args)
     {
         args.Cancel = true;
-        sender.Hide();
-        Navigation.SelectedItem = null;
-        ContentFrame.Content = null;
-        _current = null;
+        HideToTray();
     }
 
     private void UpdateTitleBarTheme() => AppWindow.TitleBar.PreferredTheme =

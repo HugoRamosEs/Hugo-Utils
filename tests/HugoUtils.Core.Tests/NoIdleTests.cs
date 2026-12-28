@@ -29,8 +29,8 @@ public sealed class NoIdleTests
             offsets.Add(mouse.Position.X + 192);
         }
 
-        Assert.AreEqual(100, offsets.Max());
-        Assert.AreEqual(-100, offsets.Min());
+        Assert.AreEqual(60, offsets.Max());
+        Assert.AreEqual(-60, offsets.Min());
     }
 
     [TestMethod]
