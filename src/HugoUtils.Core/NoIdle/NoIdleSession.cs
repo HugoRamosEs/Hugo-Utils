@@ -10,7 +10,7 @@ namespace HugoUtils.Core.NoIdle;
 internal sealed class NoIdleSession(NoIdleOptions options, IMouse mouse)
 {
     private const int StepPixels = 10;
-    private const int RangePixels = 100;
+    private const int RangePixels = 60;
 
     // Ignore the hand movement that follows the click on the start button.
     private static readonly TimeSpan s_grace = TimeSpan.FromSeconds(1);

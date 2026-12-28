@@ -154,7 +154,7 @@
     <value>No Idle</value>
   </data>
   <data name="NoIdleIntro.Text" xml:space="preserve">
-    <value>Moves the mouse from side to side to keep the PC active. To stop it, move the mouse up or down.</value>
+    <value>Moves the mouse from side to side to keep the PC active. When it starts, the window closes and the app stays in the tray. To stop it, move the mouse up or down.</value>
   </data>
   <data name="NoIdleScreen.Header" xml:space="preserve">
     <value>Screen</value>

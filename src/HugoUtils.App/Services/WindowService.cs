@@ -49,4 +49,7 @@ internal sealed class WindowService : IWindowService
         _window.Activate();
         NativeMethods.SetForegroundWindow(Win32Interop.GetWindowFromWindowId(_window.AppWindow.Id));
     }
+
+    /// <inheritdoc />
+    public void Hide() => _window?.HideToTray();
 }

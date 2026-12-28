@@ -154,7 +154,7 @@
     <value>No Idle</value>
   </data>
   <data name="NoIdleIntro.Text" xml:space="preserve">
-    <value>Mueve el ratón de lado a lado para que el PC siga activo. Para detenerlo, mueve el ratón hacia arriba o hacia abajo.</value>
+    <value>Mueve el ratón de lado a lado para que el PC siga activo. Al iniciarlo, la ventana se cierra y la app sigue en la bandeja. Para detenerlo, mueve el ratón hacia arriba o hacia abajo.</value>
   </data>
   <data name="NoIdleScreen.Header" xml:space="preserve">
     <value>Pantalla</value>

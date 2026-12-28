@@ -14,6 +14,7 @@ public sealed partial class NoIdleViewModel : PageViewModel
 {
     private readonly NoIdleService _service;
     private readonly IScreenService _screenService;
+    private readonly IWindowService _windows;
     private IReadOnlyList<Rectangle> _screens = [];
 
     /// <summary>
@@ -21,14 +22,20 @@ public sealed partial class NoIdleViewModel : PageViewModel
     /// </summary>
     /// <param name="service">No Idle service.</param>
     /// <param name="screenService">Service that lists the screens.</param>
+    /// <param name="windows">Service that hides the main window.</param>
     /// <param name="dispatcher">Access to the interface thread.</param>
     /// <param name="localizer">Translated texts.</param>
     public NoIdleViewModel(
-        NoIdleService service, IScreenService screenService, IUiDispatcher dispatcher, ILocalizer localizer)
+        NoIdleService service,
+        IScreenService screenService,
+        IWindowService windows,
+        IUiDispatcher dispatcher,
+        ILocalizer localizer)
         : base(localizer)
     {
         _service = service;
         _screenService = screenService;
+        _windows = windows;
         service.StateChanged += (_, e) => dispatcher.Run(() => OnStateChanged(e.State));
     }
 
@@ -119,6 +126,7 @@ public sealed partial class NoIdleViewModel : PageViewModel
         {
             IsMessageOpen = false;
             _service.Start(options);
+            _windows.Hide();
         }
         else
         {

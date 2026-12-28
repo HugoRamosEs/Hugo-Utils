@@ -17,4 +17,9 @@ public interface IWindowService
     /// </summary>
     /// <param name="page">Page to show, or null to keep the current one.</param>
     void Show(AppPage? page = null);
+
+    /// <summary>
+    /// Hides the window and leaves the app in the tray.
+    /// </summary>
+    void Hide();
 }
